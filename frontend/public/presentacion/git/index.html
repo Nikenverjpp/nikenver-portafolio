@@ -3,690 +3,468 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Inducción Git, Versionado e IA | U.E.P. Colegio Gonzaga</title>
-  <meta name="description" content="Presentación interactiva de inducción técnica sobre Git, flujo de ramas, Pull Requests, GitHub Actions, SemVer, Bitwarden y trabajo con agentes de IA en el Colegio Gonzaga.">
+  <title>1/12: Git y Control de Versiones | U.E.P. Colegio Gonzaga</title>
+  <meta name="description" content="Inducción práctica y visual sobre Git, ramas, commits, Pull Requests, entornos y trabajo con Inteligencia Artificial para el equipo del Colegio Gonzaga.">
   <meta name="theme-color" content="#123F85">
   <link rel="icon" type="image/png" href="/presentacion/git/assets/logo-gonzaga.png">
+  <link rel="preload" href="/presentacion/git/assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/presentacion/git/assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/presentacion/git/styles.css">
 </head>
 <body>
-  <a href="#slide-stage" class="skip-link">Saltar al contenido de la presentación</a>
+  <a href="#slide-stage" class="skip-link">Saltar al contenido</a>
 
-  <!-- Patrón SVG reutilizable del Manual de Marca (chevrón diagonal 45°) -->
+  <!-- Patrón geométrico Gonzaga reservado solo para Portada y Cierre -->
   <svg class="svg-defs" aria-hidden="true" focusable="false">
     <defs>
-      <pattern id="gonzaga-chevron-dark" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <path d="M 14 20 L 60 20 L 60 66 M 64 106 L 64 60 L 110 60" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-      </pattern>
-      <pattern id="gonzaga-chevron-light" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <path d="M 14 20 L 60 20 L 60 66 M 64 106 L 64 60 L 110 60" fill="none" stroke="rgba(18, 63, 133, 0.045)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <pattern id="gonzaga-chevron" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M 14 20 L 60 20 L 60 66 M 64 106 L 64 60 L 110 60" fill="none" stroke="rgba(255, 255, 255, 0.07)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
       </pattern>
     </defs>
   </svg>
 
-  <header class="topbar" id="topbar">
+  <header class="topbar">
     <div class="topbar-brand">
-      <img src="/presentacion/git/assets/logo-gonzaga.png" alt="Escudo U.E.P. Colegio Gonzaga" class="topbar-logo" width="36" height="36">
-      <div class="topbar-titles">
-        <span class="topbar-org">U.E.P. Colegio Gonzaga</span>
-        <span class="topbar-deck">Inducción Técnica #1 · Git y Flujo con IA</span>
-      </div>
+      <img src="/presentacion/git/assets/logo-gonzaga.png" alt="Escudo U.E.P. Colegio Gonzaga" class="topbar-logo" width="32" height="32">
+      <span class="topbar-title">Inducción Git · Colegio Gonzaga</span>
     </div>
 
-    <div class="topbar-actions" role="toolbar" aria-label="Controles de presentación">
-      <button type="button" class="btn-control" id="btn-index" aria-haspopup="dialog" aria-controls="index-dialog">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 5h6v6H3V5zm0 8h6v6H3v-6zm8-8h10v2H11V5zm0 4h10v2H11V9zm0 4h10v2H11v-2zm0 4h10v2H11v-2z"/></svg>
-        <span class="btn-label">Índice</span>
-        <span class="slide-badge" id="topbar-counter">1 / 12</span>
-      </button>
-
-      <button type="button" class="btn-control btn-tv-hide" id="btn-fullscreen" aria-pressed="false" title="Pantalla completa para TV o proyector (tecla F)">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-        <span class="btn-label-desktop">Modo TV</span>
-      </button>
-    </div>
+    <button
+      type="button"
+      class="btn-index"
+      id="btn-index"
+      command="show-modal"
+      commandfor="index-dialog"
+      aria-label="Abrir índice de diapositivas"
+    >
+      <span id="topbar-counter">1 / 12</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
   </header>
 
   <div class="progress-track" aria-hidden="true">
     <div class="progress-fill" id="progress-fill"></div>
   </div>
 
-  <!-- Región aria-live centralizada para lectores de pantalla -->
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
   <main id="slide-stage" class="deck-viewport" tabindex="-1">
-    <div class="slides-container" id="slides-container">
+    <!-- LÁMINA 1: PORTADA -->
+    <section class="slide slide--hero is-active" data-slide="1" data-title="Git y Control de Versiones" aria-labelledby="s1-title" aria-hidden="false">
+      <svg class="hero-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron)"/></svg>
+      <img src="/presentacion/git/assets/aguila-gonzaga.png" alt="" class="hero-watermark" width="360" height="450" aria-hidden="true">
 
-      <!-- SLIDE 1: PORTADA -->
-      <section class="slide slide--hero is-active" data-slide="1" data-title="Portada: Git y Flujo con IA" aria-labelledby="s1-title" aria-hidden="false">
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-dark)"/></svg>
-        <img src="/presentacion/git/assets/aguila-gonzaga.png" alt="" class="hero-watermark" aria-hidden="true">
+      <div class="slide-inner hero-grid">
+        <div class="hero-crest">
+          <img src="/presentacion/git/assets/logo-gonzaga.png" alt="Escudo oficial del Colegio Gonzaga, Maracaibo" width="144" height="144" fetchpriority="high" loading="eager">
+        </div>
 
-        <div class="slide-inner hero-layout">
-          <div class="hero-crest-wrap">
-            <div class="hero-crest-ring">
-              <img src="/presentacion/git/assets/logo-gonzaga.png" alt="Escudo oficial del Colegio Gonzaga, Maracaibo 1945" class="hero-logo" width="180" height="180">
-            </div>
-          </div>
+        <div class="hero-copy">
+          <p class="eyebrow-text">U.E.P. Colegio Gonzaga · Maracaibo</p>
+          <h1 id="s1-title" class="hero-title">Git y Control de Versiones</h1>
+          <div class="accent-bar" aria-hidden="true"></div>
+          <p class="hero-subtitle">Cómo ordenamos el código del colegio para trabajar en equipo y con Inteligencia Artificial sin pisarnos ni romper producción.</p>
+          <p class="hero-presenter">Expositor: <strong>Nikenver Pulgar</strong></p>
 
-          <div class="hero-copy">
-            <p class="hero-institution">U.E.P. COLEGIO GONZAGA · MARACAIBO</p>
-            <h1 id="s1-title" class="hero-title">Git, Control de Versiones y Flujo con IA</h1>
-            <div class="accent-bar" aria-hidden="true"></div>
-            <p class="hero-subtitle">De los archivos <code>.zip</code> manuales en cPanel a una ingeniería ordenada, trazable y segura para nuestro equipo y nuestros agentes de Inteligencia Artificial.</p>
-
-            <dl class="hero-meta">
-              <div class="meta-item">
-                <dt>Expositor</dt>
-                <dd>Nikenver Pulgar</dd>
-              </div>
-              <div class="meta-item">
-                <dt>Equipo</dt>
-                <dd>3 Desarrolladores + Rector</dd>
-              </div>
-              <div class="meta-item">
-                <dt>Agentes en uso</dt>
-                <dd>Codex · Claude · Gemini · Kimi</dd>
-              </div>
-            </dl>
-
-            <div class="hero-cta-row">
-              <button type="button" class="btn-primary" data-goto-next>
-                Comenzar inducción
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
-              </button>
-              <span class="hero-hint">Teclado <kbd>←</kbd> <kbd>→</kbd> · Deslizar en teléfono · <kbd>F</kbd> Modo TV</span>
-            </div>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" data-goto-next>
+              Empezar
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+            </button>
           </div>
         </div>
-        <div class="hero-bottom-stripe" aria-hidden="true"></div>
-      </section>
+      </div>
+    </section>
 
-      <!-- SLIDE 2: EL ANTES VS EL AHORA -->
-      <section class="slide slide--light" data-slide="2" data-title="El Antes vs. El Ahora" aria-labelledby="s2-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s2-title" class="slide-title">El "Antes" vs. El "Ahora": Ventajas y Desventajas</h2>
-            <p class="slide-lead">Por qué dejamos atrás los <code>.zip</code> en cPanel aunque parecían más rápidos al inicio, y qué nos exige Git a cambio.</p>
-          </header>
+    <!-- LÁMINA 2: ANTES VS AHORA -->
+    <section class="slide slide--light" data-slide="2" data-title="Por qué dejamos el .zip en cPanel" aria-labelledby="s2-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s2-title" class="slide-title">¿Por qué dejamos los <code>.zip</code> en cPanel?</h2>
+          <p class="slide-lead">Subir archivos comprimidos parecía rápido, pero rompía el trabajo en equipo.</p>
+        </header>
 
-          <div class="slide-body">
-            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="s2-table-cap">
-              <table class="compare-table" style="--label-1: 'Dimensión'; --label-2: 'Antes: .zip manual por cPanel'; --label-3: 'Ahora: Git + GitHub + Actions';">
-                <caption id="s2-table-cap" class="visually-hidden">Comparativa operativa entre subidas manuales por cPanel y el flujo con Git</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Dimensión</th>
-                    <th scope="col" class="col-bad">Antes: <code>.zip</code> manual por cPanel</th>
-                    <th scope="col" class="col-good">Ahora: Git + GitHub + Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Trabajo en paralelo (4 personas + IA)</th>
-                    <td class="cell-bad">Quien sube último sobrescribe al compañero y borra avances silenciosamente.</td>
-                    <td class="cell-good">Cada quien trabaja en su rama; Git une cambios línea por línea sin pisarse.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Higiene en Producción</th>
-                    <td class="cell-bad">Evidencia real: ~90 archivos muertos y <code>__MACOSX</code> detectados en SGE, más carpetas duplicadas y <code>.xlsx</code> expuestos.</td>
-                    <td class="cell-good">Solo viaja código revisado, limpio y sin basura temporal del sistema operativo.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Trazabilidad y Rollback</th>
-                    <td class="cell-bad">Cero registro de quién rompió algo o por qué; restaurar implica rezar por un backup.</td>
-                    <td class="cell-good">Cada cambio tiene autor, motivo y fecha; volver a la versión sana toma segundos.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Desventaja / Costo real</th>
-                    <td class="cell-bad"><strong>Ventaja aparente:</strong> subir 1 archivo solo tomaba 30 segundos sin aprender reglas.</td>
-                    <td class="cell-good"><strong>Exigencia real:</strong> disciplina (prohibido editar en servidor o saltar PRs) y prever respaldo local si GitHub Actions pausa cuota.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="s2-cap">
+          <table class="minimal-table" style="--label-1: 'Aspecto'; --label-2: 'Antes (cPanel .zip)'; --label-3: 'Ahora (Git + GitHub)';">
+            <caption id="s2-cap" class="visually-hidden">Comparativa entre subir archivos por cPanel y usar Git</caption>
+            <thead>
+              <tr>
+                <th scope="col">Aspecto</th>
+                <th scope="col" class="col-old">Antes: <code>.zip</code> en cPanel</th>
+                <th scope="col" class="col-new">Ahora: Git + GitHub</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Varios trabajando juntos</th>
+                <td class="cell-old">Quien sube último sobrescribe y borra cambios del compañero.</td>
+                <td class="cell-new">Cada persona trabaja aparte y Git une los cambios sin pisarse.</td>
+              </tr>
+              <tr>
+                <th scope="row">Limpieza del servidor</th>
+                <td class="cell-old">Quedaban archivos viejos olvidados (ej. ~90 archivos muertos y carpetas <code>__MACOSX</code> en SGE).</td>
+                <td class="cell-new">Solo sube código revisado, limpio y sin basura temporal.</td>
+              </tr>
+              <tr>
+                <th scope="row">Si algo falla</th>
+                <td class="cell-old">Tocaba adivinar quién tocó qué y buscar respaldos manuales.</td>
+                <td class="cell-new">Sabemos qué cambió y volvemos atrás en segundos.</td>
+              </tr>
+              <tr>
+                <th scope="row">Lo que exige a cambio</th>
+                <td class="cell-old"><strong>Ventaja aparente:</strong> subir 1 archivo solo tomaba 30 segundos.</td>
+                <td class="cell-new"><strong>Regla clave:</strong> nadie edita directo en el servidor; todo pasa por Git.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-            <div class="callout-strip callout-strip--warn">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
-              <p><strong>Regla de oro del cambio:</strong> El servidor ya no es el lugar donde se edita código; es el destino final donde solo aterriza código aprobado.</p>
-            </div>
+    <!-- LÁMINA 3: 3 CONCEPTOS BÁSICOS DE GIT -->
+    <section class="slide slide--light" data-slide="3" data-title="Qué es Git, Commit y Rama" aria-labelledby="s3-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s3-title" class="slide-title">Los 3 conceptos básicos de Git</h2>
+          <p class="slide-lead">No necesitas memorizar comandos: basta entender estas tres piezas.</p>
+        </header>
+
+        <div class="three-cols">
+          <article class="clean-item">
+            <h3>1. Repositorio</h3>
+            <p>La carpeta oficial del proyecto con toda su historia guardada.</p>
+          </article>
+          <article class="clean-item">
+            <h3>2. Commit</h3>
+            <p>Una <strong>foto exacta</strong> en el tiempo: guarda quién cambió algo, cuándo y por qué.</p>
+          </article>
+          <article class="clean-item clean-item--accent">
+            <h3>3. Rama (Branch)</h3>
+            <p>Un <strong>carril paralelo</strong> para trabajar sin tocar el sistema que ya está funcionando.</p>
+          </article>
+        </div>
+
+        <figure class="clean-diagram">
+          <svg viewBox="0 0 680 180" role="img" aria-labelledby="s3-svg-title">
+            <title id="s3-svg-title">Línea principal estable y carril paralelo donde se guardan commits antes de unirse</title>
+            <line x1="50" y1="54" x2="630" y2="54" stroke="#123F85" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 215 54 C 245 54, 245 128, 285 128 L 445 128 C 485 128, 485 54, 520 54" fill="none" stroke="#C11734" stroke-width="4" stroke-linecap="round"/>
+
+            <circle cx="85" cy="54" r="9" fill="#FFFFFF" stroke="#123F85" stroke-width="3.5"/>
+            <text x="85" y="32" text-anchor="middle" class="svg-txt" fill="#123F85">Versión sana</text>
+
+            <circle cx="215" cy="54" r="9" fill="#123F85"/>
+            <text x="215" y="32" text-anchor="middle" class="svg-txt" fill="#123F85">Se abre rama</text>
+
+            <circle cx="305" cy="128" r="9" fill="#FFFFFF" stroke="#C11734" stroke-width="3.5"/>
+            <text x="305" y="158" text-anchor="middle" class="svg-txt" fill="#1E2A3B">Foto 1</text>
+
+            <circle cx="405" cy="128" r="9" fill="#FFFFFF" stroke="#C11734" stroke-width="3.5"/>
+            <text x="405" y="158" text-anchor="middle" class="svg-txt" fill="#1E2A3B">Foto 2 (probado)</text>
+
+            <circle cx="520" cy="54" r="10" fill="#123F85"/>
+            <text x="520" y="32" text-anchor="middle" class="svg-txt-bold" fill="#123F85">Se une al estar listo</text>
+
+            <circle cx="600" cy="54" r="9" fill="#FFFFFF" stroke="#123F85" stroke-width="3.5"/>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LÁMINA 4: POR QUÉ RAMAS PROPIAS -->
+    <section class="slide slide--light" data-slide="4" data-title="Por qué usamos ramas propias" aria-labelledby="s4-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s4-title" class="slide-title">¿Por qué cada tarea usa su propia rama?</h2>
+          <p class="slide-lead">Cuatro personas y sus agentes de IA no pueden escribir encima del mismo archivo al mismo tiempo.</p>
+        </header>
+
+        <div class="lanes-simple">
+          <div class="lane-row">
+            <code>feature/reporte-pagos</code>
+            <span>Nueva función sin frenar ni dañar otros módulos.</span>
+          </div>
+          <div class="lane-row">
+            <code>fix/correo-donaciones</code>
+            <span>Arreglo puntual de un fallo sin arrastrar cambios a medias.</span>
+          </div>
+          <div class="lane-row">
+            <code>docs/guia-sistema</code>
+            <span>Documentación o notas (como en <em>Admon</em>) en un carril limpio.</span>
+          </div>
+          <div class="lane-row">
+            <code>feature/idea-rector</code>
+            <span>Prototipos con IA probados aparte antes de tocar el sistema oficial.</span>
           </div>
         </div>
-      </section>
 
-      <!-- SLIDE 3: QUÉ ES GIT Y QUÉ ES UNA RAMA -->
-      <section class="slide slide--light" data-slide="3" data-title="¿Qué es Git y una Rama?" aria-labelledby="s3-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s3-title" class="slide-title">¿Qué es Git y qué es una Rama (<em>Branch</em>)?</h2>
-            <p class="slide-lead">No necesitas memorizar comandos de consola para entender los 3 conceptos que protegen nuestro trabajo.</p>
-          </header>
+        <p class="takeaway-line"><strong>Regla simple:</strong> 1 tarea = 1 rama corta. Cuando termina y se aprueba, la rama se une y se elimina.</p>
+      </div>
+    </section>
 
-          <div class="slide-body split-diagram-layout">
-            <div class="concept-list">
-              <article class="concept-box">
-                <h3>Repositorio (Repo)</h3>
-                <p>La carpeta oficial del proyecto en la nube y en tu PC, con toda la <strong>memoria histórica</strong> de cada archivo desde el día uno.</p>
-              </article>
-              <article class="concept-box">
-                <h3>Commit (Fotografía exacta)</h3>
-                <p>Cada punto de guardado con <strong>quién</strong>, <strong>cuándo</strong> y <strong>por qué</strong> cambió algo. Si una actualización falla, retrocedemos a la fotografía anterior sana.</p>
-              </article>
-              <article class="concept-box concept-box--highlight">
-                <h3>Rama / <em>Branch</em> (Carril paralelo)</h3>
-                <p>Una copia aislada para construir o probar sin tocar la vía principal por donde circulan los usuarios del colegio.</p>
-              </article>
-            </div>
+    <!-- LÁMINA 5: HISTORIAL EN LOS COMMITS -->
+    <section class="slide slide--light" data-slide="5" data-title="Por qué escribimos feat, fix y docs" aria-labelledby="s5-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s5-title" class="slide-title">El historial en los commits: <code>feat:</code>, <code>fix:</code>, <code>docs:</code></h2>
+          <p class="slide-lead">Un prefijo claro dice al instante qué pasó en el proyecto, tanto para nosotros como para la IA.</p>
+        </header>
 
-            <figure class="diagram-panel">
-              <svg class="diagram-svg" viewBox="0 0 640 330" role="img" aria-labelledby="s3-svg-title">
-                <title id="s3-svg-title">Diagrama temporal de commits en una rama principal y bifurcación paralela hacia una rama de trabajo</title>
-                <!-- Fondo suave del esquema -->
-                <rect x="10" y="10" width="620" height="310" rx="14" fill="#FFFFFF" stroke="#D7E0EE" stroke-width="2"/>
-
-                <!-- Carril Rama Principal -->
-                <text x="36" y="84" class="svg-label-bold" fill="#123F85">develop / main</text>
-                <text x="36" y="104" class="svg-label-sub" fill="#5A6675">Carril estable</text>
-                <line x1="165" y1="90" x2="590" y2="90" stroke="#123F85" stroke-width="5" stroke-linecap="round"/>
-
-                <!-- Bifurcación hacia rama paralela -->
-                <path d="M 240 90 C 275 90, 275 210, 315 210 L 460 210 C 500 210, 500 90, 535 90" fill="none" stroke="#C11734" stroke-width="5" stroke-linecap="round"/>
-
-                <!-- Nodos en carril estable -->
-                <circle cx="195" cy="90" r="12" fill="#FFFFFF" stroke="#123F85" stroke-width="4"/>
-                <text x="195" y="64" text-anchor="middle" class="svg-tag" fill="#1E2A3B">Foto #1</text>
-
-                <circle cx="240" cy="90" r="12" fill="#123F85"/>
-                <text x="240" y="64" text-anchor="middle" class="svg-tag" fill="#123F85">Bifurca</text>
-
-                <circle cx="535" cy="90" r="13" fill="#123F85"/>
-                <text x="535" y="55" text-anchor="middle" class="svg-tag-bold" fill="#123F85">Merge (PR)</text>
-
-                <circle cx="580" cy="90" r="12" fill="#FFFFFF" stroke="#123F85" stroke-width="4"/>
-                <text x="580" y="122" text-anchor="middle" class="svg-tag" fill="#1E2A3B">Estable</text>
-
-                <!-- Nodos en rama paralela -->
-                <text x="36" y="206" class="svg-label-bold" fill="#C11734">feature / fix</text>
-                <text x="36" y="226" class="svg-label-sub" fill="#5A6675">Carril paralelo</text>
-
-                <circle cx="330" cy="210" r="12" fill="#FFFFFF" stroke="#C11734" stroke-width="4"/>
-                <text x="330" y="244" text-anchor="middle" class="svg-tag" fill="#1E2A3B">Commit A</text>
-
-                <circle cx="400" cy="210" r="12" fill="#FFFFFF" stroke="#C11734" stroke-width="4"/>
-                <text x="400" y="244" text-anchor="middle" class="svg-tag" fill="#1E2A3B">Commit B</text>
-
-                <circle cx="465" cy="210" r="12" fill="#C11734"/>
-                <text x="465" y="244" text-anchor="middle" class="svg-tag" fill="#C11734">Probado</text>
-
-                <!-- Nota inferior -->
-                <rect x="36" y="270" width="568" height="34" rx="8" fill="#E6EFFE"/>
-                <text x="320" y="292" text-anchor="middle" class="svg-note" fill="#0B2B5E">Si Commit A o B falla, la línea principal sigue intacta en Foto #1 (rollback instantáneo).</text>
-              </svg>
-              <figcaption class="diagram-caption">Trabajar en una rama protege el portal activo mientras desarrollas o experimentas con tu IA.</figcaption>
-            </figure>
-          </div>
+        <div class="prefix-strip">
+          <div><code class="tag-blue">feat:</code><span>Función nueva</span></div>
+          <div><code class="tag-red">fix:</code><span>Arreglo de un error</span></div>
+          <div><code class="tag-neutral">docs:</code><span>Manuales o notas</span></div>
+          <div><code class="tag-neutral">chore:</code><span>Orden o limpieza</span></div>
         </div>
-      </section>
 
-      <!-- SLIDE 4: POR QUÉ RAMAS PROPIAS -->
-      <section class="slide slide--light" data-slide="4" data-title="¿Por qué ramas propias?" aria-labelledby="s4-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s4-title" class="slide-title">¿Por qué existen ramas propias (<code>feature/...</code>, <code>claude/...</code>)?</h2>
-            <p class="slide-lead">Con 3 desarrolladores, el Rector prototipando y varias IAs generando código a la vez, trabajar en una sola rama sería volver al caos del cPanel.</p>
-          </header>
-
-          <div class="slide-body lanes-layout">
-            <div class="lanes-grid" role="list" aria-label="Ejemplos de carriles paralelos por integrante y tarea">
-              <div class="lane-card" role="listitem">
-                <div class="lane-badge">Dev 1 + Codex</div>
-                <code class="lane-branch">feature/pagos-conciliacion</code>
-                <p>Trabaja en conciliación bancaria sin afectar los módulos de otros compañeros.</p>
-              </div>
-              <div class="lane-card" role="listitem">
-                <div class="lane-badge">Dev 2 + Claude</div>
-                <code class="lane-branch">fix/smtp-exim-remitente</code>
-                <p>Corrige un incidente urgente en correos sin arrastrar código a medio terminar.</p>
-              </div>
-              <div class="lane-card" role="listitem">
-                <div class="lane-badge">Dev 3 + Gemini</div>
-                <code class="lane-branch">docs/analisis-alcance</code>
-                <p>Documenta módulos o UI como el caso real del PR #78 en <code>admon</code> sin bloquear despliegues.</p>
-              </div>
-              <div class="lane-card lane-card--rector" role="listitem">
-                <div class="lane-badge lane-badge--red">Rector + IA</div>
-                <code class="lane-branch">feature/prototipo-portal</code>
-                <p>Prueba nuevas ideas y prototipos en entorno seguro; nada choca hasta aprobar el PR.</p>
-              </div>
-            </div>
-
-            <div class="converge-banner">
-              <div class="converge-rules">
-                <article class="mini-rule">
-                  <h3>1 tarea = 1 rama corta</h3>
-                  <p>Nombra el propósito: <code>feature/...</code> (nueva función), <code>fix/...</code> (arreglo) o <code>docs/...</code> (documentación).</p>
-                </article>
-                <article class="mini-rule">
-                  <h3>Cero ediciones directas</h3>
-                  <p>Nadie (ni humano ni IA) escribe commits directo sobre <code>staging</code> o <code>main</code>.</p>
-                </article>
-                <article class="mini-rule">
-                  <h3>Se borra tras integrarse</h3>
-                  <p>Al aprobar el Pull Request hacia <code>develop</code>, la rama cumplió su ciclo y se limpia.</p>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 5: HISTORIAL EN LOS COMMITS -->
-      <section class="slide slide--light" data-slide="5" data-title="Historial de Commits" aria-labelledby="s5-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s5-title" class="slide-title">El Historial en los Commits (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>)</h2>
-            <p class="slide-lead">Cada commit es una línea en la <strong>bitácora del sistema</strong>. Si el mensaje es claro y en español, tanto un humano como la IA entienden el contexto en 5 segundos.</p>
-          </header>
-
-          <div class="slide-body commits-layout">
-            <div class="prefix-grid" role="list" aria-label="Prefijos estándar de Conventional Commits">
-              <div class="prefix-card" role="listitem">
-                <code class="prefix-chip chip--feat">feat:</code>
-                <h3>Nueva funcionalidad</h3>
-                <p>Agrega algo que el usuario antes no tenía (pantallas, flujos, reglas de negocio).</p>
-              </div>
-              <div class="prefix-card" role="listitem">
-                <code class="prefix-chip chip--fix">fix:</code>
-                <h3>Corrección de error</h3>
-                <p>Repara un fallo detectado en pruebas, QA o producción.</p>
-              </div>
-              <div class="prefix-card" role="listitem">
-                <code class="prefix-chip chip--docs">docs:</code>
-                <h3>Documentación</h3>
-                <p>Actualiza <code>README</code>, manuales, traspasos o planes sin alterar código productivo.</p>
-              </div>
-              <div class="prefix-card" role="listitem">
-                <code class="prefix-chip chip--chore">chore: / refactor:</code>
-                <h3>Mantenimiento</h3>
-                <p>Ajustes internos, dependencias, scripts o limpieza sin cambiar comportamiento externo.</p>
-              </div>
-            </div>
-
-            <div class="real-history-grid">
-              <div class="history-panel history-panel--good">
-                <h3>Historial real en nuestros repos (<code>webmail-gonzaga</code>, <code>admon</code>, <code>pagos</code>)</h3>
-                <ul class="commit-log">
-                  <li><code>7077752</code> <strong>feat(api):</strong> credenciales cifradas en la sesion con la llave en una cookie __host-</li>
-                  <li><code>97c05a1</code> <strong>feat(api):</strong> normalizar la cuenta del colegio y agrupar la ip por /64</li>
-                  <li><code>1c66ffc2</code> <strong>docs:</strong> plan de Conexiones</li>
-                  <li><code>977db87</code> <strong>docs:</strong> README de la raíz con piezas, arranque, reglas, ramas, pruebas y documentos (#45)</li>
-                </ul>
-              </div>
-
-              <div class="history-panel history-panel--bad">
-                <h3>Lo que evitamos (Historial ciego)</h3>
-                <ul class="commit-log commit-log--bad">
-                  <li><code>a1b2c3d</code> cambios</li>
-                  <li><code>d4e5f6g</code> arreglo rapido final 2</li>
-                  <li><code>h7i8j9k</code> prueba</li>
-                  <li><code>l0m1n2o</code> si funciona</li>
-                </ul>
-                <p class="bad-note">Un historial así obliga a la IA y al equipo a leer cientos de archivos para saber qué falló.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 6: QUÉ ES UN PULL REQUEST -->
-      <section class="slide slide--light" data-slide="6" data-title="¿Qué es un Pull Request?" aria-labelledby="s6-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s6-title" class="slide-title">¿Qué es un Pull Request (<em>PR</em>) y por qué es obligatorio?</h2>
-            <p class="slide-lead">El PR es la <strong>aduana de calidad</strong>: el punto donde detenemos errores humanos o alucinaciones de la IA antes de que lleguen a todos.</p>
-          </header>
-
-          <div class="slide-body pr-layout">
-            <ol class="pr-steps">
-              <li class="pr-step">
-                <span class="step-badge" aria-hidden="true">1</span>
-                <div>
-                  <h3>Terminas en tu rama</h3>
-                  <p>La IA o tú completan el cambio en <code>feature/...</code> o <code>fix/...</code> y verifican pruebas locales.</p>
-                </div>
-              </li>
-              <li class="pr-step">
-                <span class="step-badge" aria-hidden="true">2</span>
-                <div>
-                  <h3>Abres el Pull Request</h3>
-                  <p>GitHub muestra exactamente qué líneas entran (<span class="diff-add">+ verdes</span>) y cuáles salen (<span class="diff-del">- rojas</span>).</p>
-                </div>
-              </li>
-              <li class="pr-step">
-                <span class="step-badge" aria-hidden="true">3</span>
-                <div>
-                  <h3>Checks + Ojo humano</h3>
-                  <p>El robot corre verificaciones y un compañero revisa que no se rompa otro módulo ni se filtren claves.</p>
-                </div>
-              </li>
-              <li class="pr-step pr-step--done">
-                <span class="step-badge step-badge--red" aria-hidden="true">4</span>
-                <div>
-                  <h3>Merge aprobado</h3>
-                  <p>Solo tras aprobar, el cambio entra ordenado a <code>develop</code>. Ninguna IA tiene permiso para aprobarse sola.</p>
-                </div>
-              </li>
-            </ol>
-
-            <div class="pr-pillars">
-              <div class="pillar-card">
-                <h3>Sin burocracia: qué revisamos en 2 minutos</h3>
-                <ul>
-                  <li>¿La rama resuelve una sola tarea coherente?</li>
-                  <li>¿Pasaron las pruebas automáticas (verde en GitHub)?</li>
-                  <li>¿Hay cero archivos temporales, <code>.env</code> o contraseñas dentro del diff?</li>
-                  <li>¿Entendemos qué cambiará en el sistema al darle a <em>Merge</em>?</li>
-                </ul>
-              </div>
-              <div class="pillar-card pillar-card--accent">
-                <h3>Regla explícita en nuestros repos</h3>
-                <blockquote>“Un agente nunca fusiona PRs ni sube a <code>develop</code>, <code>staging</code> o <code>main</code>.”</blockquote>
-                <p class="quote-source">Documentado en <code>CLAUDE.md</code> (<code>webmail-gonzaga</code>) y flujos del equipo.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 7: LA AUTOPISTA DE 3 RAMAS -->
-      <section class="slide slide--light" data-slide="7" data-title="Autopista: develop → staging → main" aria-labelledby="s7-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s7-title" class="slide-title">La Autopista de 3 Ramas: <code>develop</code> → <code>staging</code> → <code>main</code></h2>
-            <p class="slide-lead">Cada cambio recorre tres estaciones antes de llegar al público. Si algo falla en pruebas, se detiene a tiempo.</p>
-          </header>
-
-          <div class="slide-body pipeline-3col">
-            <article class="stage-card stage-card--dev">
-              <div class="stage-top">
-                <code class="stage-branch">develop</code>
-                <span class="stage-env">Integración</span>
-              </div>
-              <h3>Mesa de ensamblaje diario</h3>
-              <ul>
-                <li>Aquí aterrizan los PRs de las ramas <code>feature/</code> y <code>fix/</code>.</li>
-                <li>Une el trabajo del equipo y detecta incompatibilidades tempranas.</li>
-                <li>Si se rompe, ningún usuario externo se ve afectado.</li>
-              </ul>
-            </article>
-
-            <div class="stage-arrow" aria-hidden="true">→</div>
-
-            <article class="stage-card stage-card--qa">
-              <div class="stage-top">
-                <code class="stage-branch">staging</code>
-                <span class="stage-env">Entorno QA</span>
-              </div>
-              <h3>Simulacro idéntico al real</h3>
-              <ul>
-                <li>Al hacer <em>merge</em> desde <code>develop</code>, despliega automático a QA (<code>qa.admon</code>, <code>qa.donaciones</code>, <code>qa.pagos</code>).</li>
-                <li>Validamos pantallas, flujos y permisos con datos de prueba.</li>
-                <li><strong>Filtro estricto:</strong> si falla aquí, no pasa a producción.</li>
-              </ul>
-            </article>
-
-            <div class="stage-arrow" aria-hidden="true">→</div>
-
-            <article class="stage-card stage-card--prod">
-              <div class="stage-top">
-                <code class="stage-branch">main</code>
-                <span class="stage-env stage-env--red">Producción</span>
-              </div>
-              <h3>Portal oficial en vivo</h3>
-              <ul>
-                <li>Representa el código estable que usan familias, docentes y administración.</li>
-                <li>Solo recibe código ya probado en <code>staging</code>.</li>
-                <li>En sistemas críticos (<code>pagos-gonzaga</code>) tiene <strong>triple candado</strong> de encendido manual antes de desplegar.</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 8: GITHUB ACTIONS -->
-      <section class="slide slide--light" data-slide="8" data-title="GitHub Actions: Guardián Automático" aria-labelledby="s8-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s8-title" class="slide-title">GitHub Actions: Nuestro Guardián Automático</h2>
-            <p class="slide-lead">Antes de permitir un <em>merge</em> o despliegue, robots automáticos en <code>.github/workflows/</code> auditan el código por nosotros.</p>
-          </header>
-
-          <div class="slide-body actions-grid">
-            <article class="action-card">
-              <h3>Barrido anti-secretos</h3>
-              <p class="action-repo">Ejemplo real: <code>sistemadonaciones</code> (<code>ci.yml</code>)</p>
-              <p>Ejecuta <code>scripts/verificar-secretos.mjs</code> en cada PR: si alguien dejó una API Key o contraseña en el código, bloquea la entrega al instante.</p>
-            </article>
-
-            <article class="action-card">
-              <h3>Pruebas en doble zona horaria</h3>
-              <p class="action-repo">Ejemplo real: <code>sistemadonaciones</code></p>
-              <p>Corre tests en matriz <code>UTC</code> y <code>America/Caracas</code> con servicio Mongo 7 real para que fechas y recibos nunca fallen por la hora local.</p>
-            </article>
-
-            <article class="action-card">
-              <h3>CI inteligente + Vista móvil</h3>
-              <p class="action-repo">Ejemplo real: <code>pagos-gonzaga</code> (<code>ci.yml</code>)</p>
-              <p>Detecta qué cambió (<code>api</code>, <code>web</code>, <code>app</code>), valida contratos OpenAPI y ejecuta Playwright en móvil (<code>375px</code>) y escritorio (<code>1366px</code>).</p>
-            </article>
-
-            <article class="action-card">
-              <h3>Despliegue con candado y respaldo</h3>
-              <p class="action-repo"><code>deploy-qa.yml</code> y <code>deploy-prod.yml</code></p>
-              <p>Usa llaves SSH restringidas por entorno y en Donaciones respalda automáticamente la base de datos antes de actualizar producción.</p>
-            </article>
-          </div>
-
-          <div class="callout-strip">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
-            <p><strong>Plan B documentado:</strong> Si en algún momento GitHub Actions pausa cuota de facturación, corremos las mismas verificaciones locales (<code>verificar:rapido</code> / <code>subir-qa.ps1</code>) sin perder control.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 9: HISTORIAL DE VERSIONES SEMVER Y APPS -->
-      <section class="slide slide--light" data-slide="9" data-title="SemVer, Tags y Apps Móviles" aria-labelledby="s9-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s9-title" class="slide-title">Historial de Versiones (<em>SemVer</em>, <em>Tags</em> y Apps Móviles)</h2>
-            <p class="slide-lead">Cada lanzamiento oficial lleva una etiqueta clara para saber qué versión exacta corre en web o en el teléfono de cada usuario.</p>
-          </header>
-
-          <div class="slide-body version-layout">
-            <div class="semver-showcase">
-              <div class="semver-formula" aria-label="Estructura SemVer MAYOR punto MENOR punto PARCHE más número de compilación">
-                <span class="sv-part sv-major">1<small>MAYOR</small></span>
-                <span class="sv-dot">.</span>
-                <span class="sv-part sv-minor">9<small>MENOR</small></span>
-                <span class="sv-dot">.</span>
-                <span class="sv-part sv-patch">0<small>PARCHE</small></span>
-                <span class="sv-plus">+</span>
-                <span class="sv-part sv-build">2015<small>BUILD APP</small></span>
-              </div>
-              <ul class="semver-rules">
-                <li><strong>MAYOR:</strong> Cambio profundo o ruptura importante de compatibilidad.</li>
-                <li><strong>MENOR:</strong> Nuevas funciones compatibles con versiones previas (ej. <code>v1.8.0 → v1.9.0</code>).</li>
-                <li><strong>PARCHE:</strong> Arreglo puntual de bug sin agregar funciones (ej. <code>v1.4.0 → v1.4.1</code>).</li>
-              </ul>
-            </div>
-
-            <div class="version-examples">
-              <article class="ver-card">
-                <h3>En Sistemas Web (ej. <code>sistemadonaciones</code>)</h3>
-                <p>Sincronizamos la versión en <code>frontend/package.json</code>, <code>backend/package.json</code> y la bitácora <code>novedades.json</code>, marcando el commit final en <code>main</code> con etiqueta anotada (<code>git tag -a v1.9.0</code>).</p>
-                <div class="tag-trail" aria-label="Historial real de tags en sistemadonaciones">
-                  <span>v1.1.3</span><span>v1.4.0</span><span>v1.4.1</span><span>v1.6.0</span><span>v1.8.0</span><span class="tag-latest">v1.9.0</span>
-                </div>
-              </article>
-
-              <article class="ver-card ver-card--app">
-                <h3>En Apps Móviles Android (ej. <code>radio-multimedia-gonzaga</code>)</h3>
-                <p>Usamos <code>X.Y.Z+N</code> (ejemplo real: <code>0.6.8 (2015)</code>). Android exige que el <strong><code>versionCode</code></strong> siempre suba (incluyendo <code>+2000</code> para builds <code>arm64</code>), inyecta la URL vía <code>--dart-define</code> y prohíbe perder el <code>keystore</code> de firma.</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 10: GOBERNANZA + BITWARDEN -->
-      <section class="slide slide--light" data-slide="10" data-title="Organización GitHub + Bitwarden" aria-labelledby="s10-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s10-title" class="slide-title">Gobernanza en GitHub y Bóveda Bitwarden</h2>
-            <p class="slide-lead">Centralizamos la propiedad del código en la Organización del colegio y erradicamos el envío de claves por WhatsApp o archivos sueltos.</p>
-          </header>
-
-          <div class="slide-body gov-grid">
-            <article class="gov-card">
-              <h3>1. Organización <code>gonzaga-inteligencia-digital</code></h3>
-              <p>Todos los sistemas viven bajo una sola cuenta institucional con <strong>22 repositorios privados</strong> y acceso controlado por rol para los 4 integrantes.</p>
-              <ul>
-                <li>Visibilidad ordenada de portales, apps y scripts desde un solo panel.</li>
-                <li>Si alguien rota de proyecto o equipo, el código sigue siendo del colegio.</li>
-              </ul>
-            </article>
-
-            <article class="gov-card">
-              <h3>2. Bóveda Centralizada en Bitwarden</h3>
-              <p>Organizada en <strong>12 carpetas oficiales</strong> (<code>Inventario-Llaves-Colegio-Gonzaga</code>): Servidor, Base de datos, Mercantil, SendGrid, Cloudflare/Turnstile, Twilio, WordPress, Respaldos y más.</p>
-              <ul>
-                <li>Adiós a <code>.env</code> dentro de <code>public_html</code> o respaldos <code>.bak</code> con claves.</li>
-                <li>Cada permiso se comparte de forma cifrada según el rol necesario.</li>
-              </ul>
-            </article>
-
-            <article class="gov-card gov-card--wide gov-card--red">
-              <h3>3. Separación estricta: Credenciales de QA ≠ Credenciales de Producción</h3>
-              <p>Tenemos <strong>10 llaves SSH dedicadas</strong> por proyecto y entorno (<code>donaciones_qa</code> vs <code>donaciones_prod</code>, <code>formularios_qa</code> vs <code>formularios_prod</code>, <code>pagos_qa</code> vs <code>pagos_prod</code>, <code>sgp_qa</code> vs <code>sgp_prod</code>), además de API Keys y usuarios administrativos separados. Probar en QA nunca puede tocar datos o pagos reales.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 11: COMO TRABAJAR CON TU IA -->
-      <section class="slide slide--light" data-slide="11" data-title="Reglas y Prompts para IA" aria-labelledby="s11-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-light)"/></svg>
-        <div class="slide-inner">
-          <header class="slide-header">
-            <h2 id="s11-title" class="slide-title">Cómo Dar Instrucciones a tu IA (Codex, Claude, Gemini, Kimi)</h2>
-            <p class="slide-lead">La IA hace el trabajo pesado en Git, pero <strong>tú diriges los límites</strong>. Copia estas instrucciones base al iniciar cualquier tarea.</p>
-          </header>
-
-          <div class="slide-body ai-layout">
-            <div class="prompts-col">
-              <div class="prompt-card">
-                <div class="prompt-head">
-                  <h3>Prompt 1 · Iniciar tarea en rama segura</h3>
-                  <button type="button" class="btn-copy" data-copy-target="prompt-1">Copiar</button>
-                </div>
-                <p id="prompt-1" class="prompt-text">“Antes de tocar código, lee README.md y CLAUDE.md. Actualiza develop, crea una rama nueva llamada feature/[nombre-corto] y trabaja solo ahí.”</p>
-              </div>
-
-              <div class="prompt-card">
-                <div class="prompt-head">
-                  <h3>Prompt 2 · Cerrar y abrir Pull Request</h3>
-                  <button type="button" class="btn-copy" data-copy-target="prompt-2">Copiar</button>
-                </div>
-                <p id="prompt-2" class="prompt-text">“Corre las pruebas locales, verifica que no existan secretos ni archivos temporales, haz commits claros (feat:/fix:/docs:) en español y abre un PR hacia develop sin fusionarlo.”</p>
-              </div>
-            </div>
-
-            <aside class="forbid-panel" aria-label="Reglas prohibidas para agentes de Inteligencia Artificial">
-              <h3>Zona Roja: Qué NUNCA permitimos a la IA</h3>
-              <ul>
-                <li>Hacer <code>merge</code> automático hacia <code>staging</code> o <code>main</code> sin revisión humana.</li>
-                <li>Escribir contraseñas, API Keys, archivos <code>.env</code> o llaves privadas en commits o docs.</li>
-                <li>Subir archivos manuales por cPanel/SSH saltándose el repositorio del proyecto.</li>
-                <li>Usar <code>--force</code> sobre ramas compartidas ni borrar historial sin autorización.</li>
-              </ul>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 12: ACUERDOS + PRÓXIMA INDUCCIÓN -->
-      <section class="slide slide--closing" data-slide="12" data-title="Acuerdos + Próxima Inducción #2" aria-labelledby="s12-title" aria-hidden="true" hidden>
-        <svg class="slide-bg-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron-dark)"/></svg>
-        <div class="slide-inner closing-layout">
-          <div class="closing-main">
-            <h2 id="s12-title" class="closing-title">4 Acuerdos desde Hoy</h2>
-            <div class="accent-bar" aria-hidden="true"></div>
-
-            <ol class="agreements-list">
-              <li><strong>Todo vive en la Org GitHub:</strong> Cero proyectos en carpetas aisladas o <code>.zip</code> manuales.</li>
-              <li><strong>Bitwarden como única bóveda:</strong> Activar 2FA y respetar separación estricta QA vs. Producción.</li>
-              <li><strong>Rama propia + PR siempre:</strong> Toda tarea (humana o IA) nace en <code>feature/</code> o <code>fix/</code> con commits claros.</li>
-              <li><strong>QA antes de Producción:</strong> Validamos cada cambio en <code>staging</code> antes de pasar a <code>main</code>.</li>
-            </ol>
-          </div>
-
-          <aside class="next-session-card">
-            <div class="next-header">
-              <img src="/presentacion/git/assets/logo-gonzaga.png" alt="Escudo Colegio Gonzaga" width="52" height="52">
-              <div>
-                <p class="next-kicker">Próxima Sesión</p>
-                <h3>Inducción Técnica #2</h3>
-              </div>
-            </div>
-            <p class="next-desc">En la siguiente reunión profundizaremos en la arquitectura de nuestros sistemas:</p>
-            <ul>
-              <li>Mapa y estado real de los proyectos activos del colegio.</li>
-              <li>Por qué elegimos cada lenguaje, framework y metodología.</li>
-              <li>Bases de datos utilizadas y por qué debemos <strong>normalizarlas</strong>.</li>
+        <div class="two-cols comparison-clean">
+          <div class="col-block">
+            <h3 class="heading-good">Así SÍ (ejemplos reales en Gonzaga)</h3>
+            <ul class="clean-list">
+              <li><code>feat:</code> cifrar sesión del usuario <em>(Webmail)</em></li>
+              <li><code>fix:</code> validar pago antes de aprobar <em>(Pagos)</em></li>
+              <li><code>docs:</code> plan de conexiones del sistema <em>(Admon)</em></li>
             </ul>
-            <div class="closing-signoff">
-              <span>Presentado por <strong>Nikenver Pulgar</strong></span>
-              <span>U.E.P. Colegio Gonzaga · Maracaibo</span>
-            </div>
-          </aside>
-        </div>
-      </section>
+          </div>
 
-    </div>
+          <div class="col-block col-block--muted">
+            <h3 class="heading-bad">Así NO (mensajes ciegos)</h3>
+            <ul class="clean-list">
+              <li><code>cambios</code></li>
+              <li><code>arreglo rapido final 2</code></li>
+              <li><code>ahora si funciona</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 6: QUÉ ES UN PULL REQUEST -->
+    <section class="slide slide--light" data-slide="6" data-title="Qué es un Pull Request (PR)" aria-labelledby="s6-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s6-title" class="slide-title">¿Qué es un Pull Request (PR)?</h2>
+          <p class="slide-lead">Es la puerta de revisión antes de meter cambios al proyecto compartido.</p>
+        </header>
+
+        <ol class="steps-row">
+          <li>
+            <span class="step-num">1</span>
+            <h3>Terminas tu rama</h3>
+            <p>Tú o tu IA completan la tarea y confirman que funciona.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3>Abres el PR</h3>
+            <p>GitHub muestra línea por línea qué entra y qué sale.</p>
+          </li>
+          <li>
+            <span class="step-num step-num--red">3</span>
+            <h3>Un humano aprueba</h3>
+            <p>Revisamos en 2 minutos y recién ahí autorizamos unir el código.</p>
+          </li>
+        </ol>
+
+        <blockquote class="clean-quote">
+          “La IA programa y prepara el Pull Request, pero <strong>nunca</strong> lo fusiona sola sin revisión humana.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- LÁMINA 7: LA AUTOPISTA DE 3 RAMAS -->
+    <section class="slide slide--light" data-slide="7" data-title="Las 3 ramas: develop, staging y main" aria-labelledby="s7-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s7-title" class="slide-title">El camino de cada cambio: <code>develop</code> → <code>staging</code> → <code>main</code></h2>
+          <p class="slide-lead">Cada cambio pasa por tres estaciones antes de llegar al público del colegio.</p>
+        </header>
+
+        <div class="pipeline-minimal">
+          <article class="pipe-step">
+            <div class="pipe-top">
+              <code>develop</code>
+              <span class="pipe-tag">Trabajo diario</span>
+            </div>
+            <p>Aquí se juntan las ramas nuevas del equipo una vez aprobado su PR.</p>
+          </article>
+
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+
+          <article class="pipe-step pipe-step--qa">
+            <div class="pipe-top">
+              <code>staging</code>
+              <span class="pipe-tag">Pruebas (QA)</span>
+            </div>
+            <p>Se publica en páginas de prueba (<code>qa.admon</code>, <code>qa.pagos</code>, <code>qa.donaciones</code>). <strong>Si algo falla aquí, se frena.</strong></p>
+          </article>
+
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+
+          <article class="pipe-step pipe-step--prod">
+            <div class="pipe-top">
+              <code>main</code>
+              <span class="pipe-tag pipe-tag--red">Producción</span>
+            </div>
+            <p>La versión estable que usan representantes, docentes y administración en vivo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 8: GITHUB ACTIONS -->
+    <section class="slide slide--light" data-slide="8" data-title="GitHub Actions: revisión automática" aria-labelledby="s8-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s8-title" class="slide-title">GitHub Actions: nuestro revisor automático</h2>
+          <p class="slide-lead">Cada vez que alguien sube código, un proceso automático revisa lo básico antes de aprobar.</p>
+        </header>
+
+        <div class="three-cols">
+          <article class="clean-item">
+            <h3>Detecta claves olvidadas</h3>
+            <p>En <em>Donaciones</em>, bloquea el pase si alguien dejó por error una contraseña o API Key en el código.</p>
+          </article>
+          <article class="clean-item">
+            <h3>Prueba funciones y pantallas</h3>
+            <p>En <em>Pagos</em>, verifica que el sistema compile y funcione bien tanto en computadora como en celular.</p>
+          </article>
+          <article class="clean-item clean-item--accent">
+            <h3>Protege producción</h3>
+            <p>Para pasar a producción real exige confirmación manual y respalda la base de datos antes de actualizar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 9: HISTORIAL DE VERSIONES -->
+    <section class="slide slide--light" data-slide="9" data-title="Versiones en Web y Apps" aria-labelledby="s9-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s9-title" class="slide-title">Historial de versiones: <code>v1.9.0</code> y apps móviles</h2>
+          <p class="slide-lead">Numerar cada versión nos permite saber exactamente qué tiene instalado cada servidor o teléfono.</p>
+        </header>
+
+        <div class="two-cols">
+          <article class="col-block">
+            <h3>En sistemas web (ej. <em>Donaciones</em>)</h3>
+            <p class="version-example"><code>1</code>.<code>9</code>.<code>0</code></p>
+            <ul class="clean-list">
+              <li><strong>Primer número (1):</strong> cambio grande o rediseño completo.</li>
+              <li><strong>Segundo número (9):</strong> función nueva compatible (<code>v1.8.0 → v1.9.0</code>).</li>
+              <li><strong>Tercer número (0):</strong> arreglo rápido de un fallo (<code>v1.4.0 → v1.4.1</code>).</li>
+            </ul>
+          </article>
+
+          <article class="col-block col-block--accent">
+            <h3>En apps de celular (ej. <em>Radio Gonzaga</em>)</h3>
+            <p class="version-example"><code>0.6.8</code> + <code>2015</code></p>
+            <p>Además de la versión visible (<code>0.6.8</code>), Android usa un número interno oculto (<code>2015</code>) que <strong>siempre debe subir</strong> para que el teléfono permita actualizar la app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 10: ORGANIZACIÓN GITHUB + BITWARDEN -->
+    <section class="slide slide--light" data-slide="10" data-title="GitHub del colegio y Bitwarden" aria-labelledby="s10-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s10-title" class="slide-title">Orden en GitHub y claves en Bitwarden</h2>
+          <p class="slide-lead">El código pertenece al Colegio Gonzaga y las contraseñas nunca viajan por chat.</p>
+        </header>
+
+        <div class="two-cols">
+          <article class="col-block">
+            <h3>Organización oficial en GitHub</h3>
+            <p>Todos nuestros sistemas viven bajo <code>gonzaga-inteligencia-digital</code> con acceso según el rol de cada compañero y del Rector.</p>
+            <p class="muted-note">Si alguien cambia de tarea, el proyecto sigue seguro dentro del colegio.</p>
+          </article>
+
+          <article class="col-block col-block--accent">
+            <h3>Bóveda segura en Bitwarden</h3>
+            <p>Todas las claves de servidores, bases de datos y correos se guardan cifradas en Bitwarden — nunca en mensajes de WhatsApp ni en archivos de texto.</p>
+            <p class="muted-note"><strong>Regla clave:</strong> las credenciales de pruebas (QA) siempre son distintas a las de Producción.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 11: CÓMO PEDIRLE TRABAJO A TU IA -->
+    <section class="slide slide--light" data-slide="11" data-title="Qué pedirle a tu IA" aria-labelledby="s11-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s11-title" class="slide-title">Cómo darle instrucciones a tu IA</h2>
+          <p class="slide-lead">Codex, Claude, Gemini o Kimi hacen el trabajo técnico, pero tú marcas los límites.</p>
+        </header>
+
+        <div class="prompts-stack">
+          <div class="prompt-row">
+            <div class="prompt-meta">
+              <h3>Al empezar una tarea</h3>
+              <button type="button" class="btn-copy" data-copy-target="prompt-1">Copiar</button>
+            </div>
+            <p id="prompt-1" class="prompt-quote">“Antes de editar código, lee README.md y CLAUDE.md. Crea una rama nueva llamada feature/[nombre] desde develop y trabaja solo ahí.”</p>
+          </div>
+
+          <div class="prompt-row">
+            <div class="prompt-meta">
+              <h3>Al terminar y subir cambios</h3>
+              <button type="button" class="btn-copy" data-copy-target="prompt-2">Copiar</button>
+            </div>
+            <p id="prompt-2" class="prompt-quote">“Verifica que no queden claves sueltas, haz commits claros (feat:, fix:, docs:) en español y abre un Pull Request hacia develop sin fusionarlo.”</p>
+          </div>
+        </div>
+
+        <p class="takeaway-line takeaway-line--red"><strong>Nunca permitido a una IA:</strong> fusionar cambios directo en <code>staging</code> o <code>main</code>, ni subir archivos <code>.env</code> con contraseñas.</p>
+      </div>
+    </section>
+
+    <!-- LÁMINA 12: CIERRE Y ACUERDOS -->
+    <section class="slide slide--closing" data-slide="12" data-title="Acuerdos de hoy" aria-labelledby="s12-title" aria-hidden="true" hidden>
+      <svg class="hero-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron)"/></svg>
+
+      <div class="slide-inner closing-grid">
+        <div>
+          <h2 id="s12-title" class="closing-title">4 acuerdos desde hoy</h2>
+          <div class="accent-bar" aria-hidden="true"></div>
+
+          <ol class="agreements-clean">
+            <li>Todo proyecto vive en la <strong>Organización GitHub</strong> del colegio.</li>
+            <li>Toda clave entra por <strong>Bitwarden</strong>, separando pruebas de producción.</li>
+            <li>Todo cambio nace en su <strong>rama propia + Pull Request</strong>.</li>
+            <li>Todo pasa por <strong><code>staging</code> (QA)</strong> antes de llegar a <strong><code>main</code></strong>.</li>
+          </ol>
+        </div>
+
+        <aside class="next-box">
+          <p class="eyebrow-dark">Próxima sesión · Inducción #2</p>
+          <h3>Arquitectura y Bases de Datos</h3>
+          <p>En la siguiente reunión veremos qué proyectos tenemos activos, por qué elegimos cada lenguaje, nuestras metodologías y por qué normalizar las bases de datos.</p>
+          <p class="signoff">Presentado por <strong>Nikenver Pulgar</strong> · U.E.P. Colegio Gonzaga</p>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación de diapositivas">
     <button type="button" class="nav-btn" id="btn-prev" aria-label="Diapositiva anterior">
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
       <span>Anterior</span>
     </button>
 
-    <div class="dots-track" id="dots-track" role="tablist" aria-label="Selector rápido de diapositivas"></div>
+    <span class="nav-status" id="bottom-counter" aria-hidden="true">1 de 12</span>
 
     <button type="button" class="nav-btn nav-btn--next" id="btn-next" aria-label="Siguiente diapositiva">
       <span>Siguiente</span>
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
     </button>
   </nav>
 
-  <!-- Diálogo nativo de Índice con light-dismiss (closedby="any") + fallback JS -->
+  <!-- Diálogo nativo sin role="dialog" ni aria-modal redundantes (guía dialog + animate-to-from-top-layer) -->
   <dialog id="index-dialog" class="index-dialog" closedby="any" aria-labelledby="index-dialog-title">
     <div class="dialog-head">
-      <div>
-        <h2 id="index-dialog-title">Índice de Diapositivas</h2>
-        <p class="dialog-sub">Selecciona cualquier lámina para saltar directo durante la reunión.</p>
-      </div>
-      <button type="button" class="btn-close-dialog" id="btn-close-dialog" aria-label="Cerrar índice">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      <h1 id="index-dialog-title">Índice de la presentación</h1>
+      <button type="button" class="btn-close-dialog" id="btn-close-dialog" command="close" commandfor="index-dialog" autofocus aria-label="Cerrar índice">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
     <div class="index-grid" id="index-grid"></div>

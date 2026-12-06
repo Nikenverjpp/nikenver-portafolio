@@ -7,10 +7,9 @@
   const btnPrev = document.getElementById('btn-prev');
   const btnNext = document.getElementById('btn-next');
   const btnIndex = document.getElementById('btn-index');
-  const btnFullscreen = document.getElementById('btn-fullscreen');
   const topbarCounter = document.getElementById('topbar-counter');
+  const bottomCounter = document.getElementById('bottom-counter');
   const progressFill = document.getElementById('progress-fill');
-  const dotsTrack = document.getElementById('dots-track');
   const indexDialog = document.getElementById('index-dialog');
   const indexGrid = document.getElementById('index-grid');
   const btnCloseDialog = document.getElementById('btn-close-dialog');
@@ -18,75 +17,91 @@
   const deckViewport = document.getElementById('slide-stage');
 
   let currentIndex = 0;
+  let supportsDisplayTransition;
 
-  function buildNavigationUI() {
-    const dotsFragment = document.createDocumentFragment();
-    const indexFragment = document.createDocumentFragment();
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+      return false;
+    }
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
+  }
 
+  function supportsTopLayerExit() {
+    return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+  }
+
+  async function closeDialogAnimated(dialog) {
+    if (!dialog.open) return;
+    if (!supportsTopLayerExit()) {
+      dialog.setAttribute('data-closing', '');
+      const animations = dialog.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 400)),
+        ]);
+      }
+      if (!dialog.hasAttribute('data-closing')) return;
+      dialog.removeAttribute('data-closing');
+    }
+    dialog.close();
+  }
+
+  function buildIndexItems() {
+    const fragment = document.createDocumentFragment();
     slides.forEach((slide, idx) => {
       const slideNum = idx + 1;
-      const title = slide.dataset.title || `Diapositiva ${slideNum}`;
+      const title = slide.dataset.title || `Lámina ${slideNum}`;
 
-      // Puntos en barra inferior (tablist)
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'dot-btn';
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', `Ir a diapositiva ${slideNum}: ${title}`);
-      dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
-      dot.dataset.target = String(idx);
-      dot.addEventListener('click', () => goToSlide(idx));
-      dotsFragment.appendChild(dot);
-
-      // Tarjetas dentro del modal Índice
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'index-item';
       card.dataset.target = String(idx);
 
-      const numSpan = document.createElement('span');
-      numSpan.className = 'index-num';
-      numSpan.textContent = String(slideNum);
+      const num = document.createElement('span');
+      num.className = 'index-num';
+      num.textContent = String(slideNum);
 
-      const textSpan = document.createElement('span');
-      textSpan.textContent = title;
+      const label = document.createElement('span');
+      label.textContent = title;
 
-      card.append(numSpan, textSpan);
+      card.append(num, label);
       card.addEventListener('click', () => {
-        indexDialog.close();
+        closeDialogAnimated(indexDialog);
         goToSlide(idx);
       });
-      indexFragment.appendChild(card);
+      fragment.appendChild(card);
     });
-
-    dotsTrack.appendChild(dotsFragment);
-    indexGrid.appendChild(indexFragment);
+    indexGrid.appendChild(fragment);
   }
 
   function updateUI(announce = true) {
     const slideNum = currentIndex + 1;
     const activeSlide = slides[currentIndex];
-    const title = activeSlide.dataset.title || `Diapositiva ${slideNum}`;
+    const title = activeSlide.dataset.title || `Lámina ${slideNum}`;
 
     slides.forEach((slide, idx) => {
       const isCurrent = idx === currentIndex;
       slide.hidden = !isCurrent;
       slide.setAttribute('aria-hidden', isCurrent ? 'false' : 'true');
       slide.classList.toggle('is-active', isCurrent);
-      if (isCurrent) {
-        slide.scrollTop = 0;
-      }
+      if (isCurrent) slide.scrollTop = 0;
     });
 
     topbarCounter.textContent = `${slideNum} / ${totalSlides}`;
+    bottomCounter.textContent = `${slideNum} de ${totalSlides}`;
     progressFill.style.width = `${(slideNum / totalSlides) * 100}%`;
 
     btnPrev.disabled = currentIndex === 0;
     btnNext.disabled = currentIndex === totalSlides - 1;
-
-    Array.from(dotsTrack.children).forEach((dot, idx) => {
-      dot.setAttribute('aria-selected', idx === currentIndex ? 'true' : 'false');
-    });
 
     Array.from(indexGrid.children).forEach((item, idx) => {
       item.classList.toggle('is-current', idx === currentIndex);
@@ -115,30 +130,39 @@
     updateUI(announce);
   }
 
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {
-        document.body.classList.toggle('is-tv-mode');
+  function setupDialogFallbacks() {
+    // Fallback para navegadores sin command/commandfor
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      btnIndex.addEventListener('click', () => {
+        if (!indexDialog.open) indexDialog.showModal();
       });
-    } else {
-      document.exitFullscreen?.().catch(() => {});
+      btnCloseDialog.addEventListener('click', () => {
+        closeDialogAnimated(indexDialog);
+      });
     }
-  }
 
-  function setupDialogDismissFallback() {
+    // Fallback para navegadores sin closedby="any" (ej. Safari)
     if (!('closedBy' in HTMLDialogElement.prototype)) {
-      indexDialog.addEventListener('click', (event) => {
-        if (event.target !== indexDialog) return;
-        const rect = indexDialog.getBoundingClientRect();
-        const isDialogContent = (
-          rect.top <= event.clientY &&
-          event.clientY <= rect.top + rect.height &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.left + rect.width
-        );
-        if (!isDialogContent) {
-          indexDialog.close();
+      const isOutside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      indexDialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e, indexDialog);
+      });
+      indexDialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e, indexDialog)) {
+          closeDialogAnimated(indexDialog);
         }
+      });
+    }
+
+    // Animar salida controlada si falta soporte nativo de overlay/allow-discrete
+    if (!supportsTopLayerExit()) {
+      indexDialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeDialogAnimated(indexDialog);
       });
     }
   }
@@ -164,11 +188,8 @@
       const elapsed = Date.now() - startTime;
 
       if (elapsed < 700 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.45) {
-        if (dx < 0) {
-          goToSlide(currentIndex + 1);
-        } else {
-          goToSlide(currentIndex - 1);
-        }
+        if (dx < 0) goToSlide(currentIndex + 1);
+        else goToSlide(currentIndex - 1);
       }
     }, { passive: true });
   }
@@ -176,10 +197,10 @@
   function setupCopyButtons() {
     document.querySelectorAll('[data-copy-target]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const targetEl = document.getElementById(btn.dataset.copyTarget);
-        if (!targetEl) return;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (!target) return;
 
-        const cleanText = targetEl.textContent.replace(/^[“"]|[”"]$/g, '').trim();
+        const cleanText = target.textContent.replace(/^[“"]|[”"]$/g, '').trim();
         let copied = false;
 
         if (navigator.clipboard && window.isSecureContext) {
@@ -229,28 +250,10 @@
     }
   }
 
-  // Event listeners principales
   btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
   btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
-
   document.querySelectorAll('[data-goto-next]').forEach((el) => {
     el.addEventListener('click', () => goToSlide(currentIndex + 1));
-  });
-
-  btnIndex.addEventListener('click', () => {
-    if (!indexDialog.open) {
-      indexDialog.showModal();
-    }
-  });
-
-  btnCloseDialog.addEventListener('click', () => indexDialog.close());
-
-  btnFullscreen.addEventListener('click', toggleFullscreen);
-
-  document.addEventListener('fullscreenchange', () => {
-    const active = Boolean(document.fullscreenElement);
-    btnFullscreen.setAttribute('aria-pressed', active ? 'true' : 'false');
-    document.body.classList.toggle('is-tv-mode', active);
   });
 
   window.addEventListener('hashchange', () => {
@@ -293,29 +296,13 @@
         event.preventDefault();
         goToSlide(totalSlides - 1);
         break;
-      case 'f':
-      case 'F':
-        if (!isInteractive) {
-          event.preventDefault();
-          toggleFullscreen();
-        }
-        break;
-      case 'g':
-      case 'G':
-      case 'm':
-      case 'M':
-        if (!isInteractive) {
-          event.preventDefault();
-          indexDialog.showModal();
-        }
-        break;
       default:
         break;
     }
   });
 
-  buildNavigationUI();
-  setupDialogDismissFallback();
+  buildIndexItems();
+  setupDialogFallbacks();
   setupTouchSwipe();
   setupCopyButtons();
   initFromHash();
