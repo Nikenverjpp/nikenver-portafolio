@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>1/12: Git y Control de Versiones | U.E.P. Colegio Gonzaga</title>
+  <title>1/14: Git y Control de Versiones | U.E.P. Colegio Gonzaga</title>
   <meta name="description" content="Inducción práctica y visual sobre Git, ramas, commits, Pull Requests, entornos y trabajo con Inteligencia Artificial para el equipo del Colegio Gonzaga.">
   <meta name="theme-color" content="#123F85">
   <link rel="icon" type="image/png" href="/presentacion/git/assets/logo-gonzaga.png">
@@ -37,7 +37,7 @@
       commandfor="index-dialog"
       aria-label="Abrir índice de diapositivas"
     >
-      <span id="topbar-counter">1 / 12</span>
+      <span id="topbar-counter">1 / 14</span>
       <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
     </button>
   </header>
@@ -121,61 +121,130 @@
       </div>
     </section>
 
-    <!-- LÁMINA 3: 3 CONCEPTOS BÁSICOS DE GIT -->
-    <section class="slide slide--light" data-slide="3" data-title="Qué es Git, Commit y Rama" aria-labelledby="s3-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 3: QUÉ ES GIT, REPO Y GITHUB -->
+    <section class="slide slide--light" data-slide="3" data-title="Qué es Git, un Repo y GitHub" aria-labelledby="s3-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s3-title" class="slide-title">Los 3 conceptos básicos de Git</h2>
-          <p class="slide-lead">No necesitas memorizar comandos: basta entender estas tres piezas.</p>
+          <h2 id="s3-title" class="slide-title">¿Qué es Git, un Repositorio y GitHub?</h2>
+          <p class="slide-lead">No son lo mismo: uno funciona en tu computadora y el otro en la nube para trabajar en equipo.</p>
         </header>
 
         <div class="three-cols">
           <article class="clean-item">
-            <h3>1. Repositorio</h3>
-            <p>La carpeta oficial del proyecto con toda su historia guardada.</p>
+            <h3>1. Git (en tu PC)</h3>
+            <p>Es el programa que guarda el historial de cambios en tu computadora, incluso sin internet.</p>
           </article>
           <article class="clean-item">
-            <h3>2. Commit</h3>
-            <p>Una <strong>foto exacta</strong> en el tiempo: guarda quién cambió algo, cuándo y por qué.</p>
+            <h3>2. Repositorio (Repo)</h3>
+            <p>Es la carpeta de un proyecto con su historial Git activo. Se crea al iniciar un proyecto o al clonarlo de la nube.</p>
           </article>
           <article class="clean-item clean-item--accent">
-            <h3>3. Rama (Branch)</h3>
-            <p>Un <strong>carril paralelo</strong> para trabajar sin tocar el sistema que ya está funcionando.</p>
+            <h3>3. GitHub (en la nube)</h3>
+            <p>Es la plataforma web donde guardamos y compartimos los repositorios del colegio, revisamos cambios y lanzamos despliegues.</p>
+          </article>
+        </div>
+
+        <p class="takeaway-line"><strong>¿Cómo se crea un repo del colegio?</strong> Se crea como repositorio <strong>privado</strong> dentro de la cuenta del colegio en GitHub (nunca en cuentas personales sueltas) y luego se clona en tu PC.</p>
+      </div>
+    </section>
+
+    <!-- LÁMINA 4: COMMIT Y RAMA -->
+    <section class="slide slide--light" data-slide="4" data-title="Qué es un Commit y una Rama" aria-labelledby="s4-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s4-title" class="slide-title">Dentro de un repo: Commit y Rama (<em>Branch</em>)</h2>
+          <p class="slide-lead">Sin memorizar comandos de consola, estas son las dos piezas que usamos todos los días.</p>
+        </header>
+
+        <div class="two-cols">
+          <article class="col-block">
+            <h3>Commit (Foto guardada)</h3>
+            <p>Cada punto de guardado con autor, fecha y explicación de qué cambió. Si algo falla, podemos volver a la foto anterior sana.</p>
+          </article>
+          <article class="col-block col-block--accent">
+            <h3>Rama / Branch (Carril paralelo)</h3>
+            <p>Un carril aparte para construir o corregir sin tocar ni dañar el sistema que ya usan las familias y el personal.</p>
           </article>
         </div>
 
         <figure class="clean-diagram">
-          <svg viewBox="0 0 680 180" role="img" aria-labelledby="s3-svg-title">
-            <title id="s3-svg-title">Línea principal estable y carril paralelo donde se guardan commits antes de unirse</title>
-            <line x1="50" y1="54" x2="630" y2="54" stroke="#123F85" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 215 54 C 245 54, 245 128, 285 128 L 445 128 C 485 128, 485 54, 520 54" fill="none" stroke="#C11734" stroke-width="4" stroke-linecap="round"/>
+          <svg viewBox="0 0 680 156" role="img" aria-labelledby="s4-svg-title">
+            <title id="s4-svg-title">Línea principal estable y carril paralelo donde se guardan commits antes de unirse</title>
+            <line x1="50" y1="48" x2="630" y2="48" stroke="#123F85" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 215 48 C 245 48, 245 112, 285 112 L 445 112 C 485 112, 485 48, 520 48" fill="none" stroke="#C11734" stroke-width="4" stroke-linecap="round"/>
 
-            <circle cx="85" cy="54" r="9" fill="#FFFFFF" stroke="#123F85" stroke-width="3.5"/>
-            <text x="85" y="32" text-anchor="middle" class="svg-txt" fill="#123F85">Versión sana</text>
+            <circle cx="85" cy="48" r="9" fill="#FFFFFF" stroke="#123F85" stroke-width="3.5"/>
+            <text x="85" y="26" text-anchor="middle" class="svg-txt" fill="#123F85">Versión sana</text>
 
-            <circle cx="215" cy="54" r="9" fill="#123F85"/>
-            <text x="215" y="32" text-anchor="middle" class="svg-txt" fill="#123F85">Se abre rama</text>
+            <circle cx="215" cy="48" r="9" fill="#123F85"/>
+            <text x="215" y="26" text-anchor="middle" class="svg-txt" fill="#123F85">Se abre rama</text>
 
-            <circle cx="305" cy="128" r="9" fill="#FFFFFF" stroke="#C11734" stroke-width="3.5"/>
-            <text x="305" y="158" text-anchor="middle" class="svg-txt" fill="#1E2A3B">Foto 1</text>
+            <circle cx="305" cy="112" r="9" fill="#FFFFFF" stroke="#C11734" stroke-width="3.5"/>
+            <text x="305" y="140" text-anchor="middle" class="svg-txt" fill="#1E2A3B">Foto 1</text>
 
-            <circle cx="405" cy="128" r="9" fill="#FFFFFF" stroke="#C11734" stroke-width="3.5"/>
-            <text x="405" y="158" text-anchor="middle" class="svg-txt" fill="#1E2A3B">Foto 2 (probado)</text>
+            <circle cx="405" cy="112" r="9" fill="#FFFFFF" stroke="#C11734" stroke-width="3.5"/>
+            <text x="405" y="140" text-anchor="middle" class="svg-txt" fill="#1E2A3B">Foto 2 (probado)</text>
 
-            <circle cx="520" cy="54" r="10" fill="#123F85"/>
-            <text x="520" y="32" text-anchor="middle" class="svg-txt-bold" fill="#123F85">Se une al estar listo</text>
+            <circle cx="520" cy="48" r="10" fill="#123F85"/>
+            <text x="520" y="26" text-anchor="middle" class="svg-txt-bold" fill="#123F85">Se une al estar listo</text>
 
-            <circle cx="600" cy="54" r="9" fill="#FFFFFF" stroke="#123F85" stroke-width="3.5"/>
+            <circle cx="600" cy="48" r="9" fill="#FFFFFF" stroke="#123F85" stroke-width="3.5"/>
           </svg>
         </figure>
       </div>
     </section>
 
-    <!-- LÁMINA 4: POR QUÉ RAMAS PROPIAS -->
-    <section class="slide slide--light" data-slide="4" data-title="Por qué usamos ramas propias" aria-labelledby="s4-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 5: CÓMO UNIRTE Y REPOS REALES DEL COLEGIO -->
+    <section class="slide slide--light" data-slide="5" data-title="Organización GitHub y sus 18 repos" aria-labelledby="s5-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s4-title" class="slide-title">¿Por qué cada tarea usa su propia rama?</h2>
+          <h2 id="s5-title" class="slide-title">Organización <code>gonzaga-inteligencia-digital</code></h2>
+          <p class="slide-lead">Cómo entrar al equipo en GitHub y cómo se llaman los <strong>18 repositorios privados</strong> del colegio.</p>
+        </header>
+
+        <div class="org-layout">
+          <article class="col-block">
+            <h3>¿Qué necesitas para agregarte?</h3>
+            <ol class="clean-list">
+              <li>Crear tu cuenta gratuita en <code>github.com</code> (recomendado activar verificación en 2 pasos).</li>
+              <li>Enviar tu <strong>@usuario</strong> o correo al administrador de la organización.</li>
+              <li>Aceptar la invitación que llega por correo y clonar el proyecto asignado.</li>
+            </ol>
+            <p class="muted-note"><strong>Cómo se crearon:</strong> se migraron por proyecto como repos privados bajo el patrón <code>[Sistema]-Colegio-Gonzaga</code>.</p>
+          </article>
+
+          <article class="col-block col-block--accent">
+            <h3>Repositorios dentro de Inteligencia Digital (18)</h3>
+            <ul class="repo-pills" aria-label="Lista real de los 18 repositorios en gonzaga-inteligencia-digital">
+              <li><code>Admon-Colegio-Gonzaga</code></li>
+              <li><code>Asistente-Colegio-Gonzaga</code></li>
+              <li><code>Correo-Colegio-Gonzaga</code></li>
+              <li><code>Diario-Colegio-Gonzaga</code></li>
+              <li><code>Facturacion-Colegio-Gonzaga</code></li>
+              <li><code>Formulario-Colegio-Gonzaga</code></li>
+              <li><code>Infraestructura-Gonzaga-Red</code></li>
+              <li><code>Inventario-Llaves-Colegio-Gonzaga</code></li>
+              <li><code>Navidad-Colegio-Gonzaga</code></li>
+              <li><code>Pagos-Colegio-Gonzaga</code></li>
+              <li><code>Radio-Colegio-Gonzaga</code></li>
+              <li><code>Servidor-Colegio-Gonzaga</code></li>
+              <li><code>SGE-Colegio-Gonzaga</code></li>
+              <li><code>SGP-Colegio-Gonzaga</code></li>
+              <li><code>Sistema-Donaciones-Colegio-Gonzaga</code></li>
+              <li><code>Soporte-Colegio-Gonzaga</code></li>
+              <li><code>Televisores-Colegio-Gonzaga</code></li>
+              <li><code>WordPress-Colegio-Gonzaga</code></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 6: POR QUÉ RAMAS PROPIAS -->
+    <section class="slide slide--light" data-slide="6" data-title="Por qué usamos ramas propias" aria-labelledby="s6-title" aria-hidden="true" hidden>
+      <div class="slide-inner">
+        <header class="slide-header">
+          <h2 id="s6-title" class="slide-title">¿Por qué cada tarea usa su propia rama?</h2>
           <p class="slide-lead">Cuando varias personas y sus agentes de IA trabajan a la vez, nadie debe escribir encima del archivo de otro compañero.</p>
         </header>
 
@@ -202,11 +271,11 @@
       </div>
     </section>
 
-    <!-- LÁMINA 5: HISTORIAL EN LOS COMMITS -->
-    <section class="slide slide--light" data-slide="5" data-title="Por qué escribimos feat, fix y docs" aria-labelledby="s5-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 7: HISTORIAL EN LOS COMMITS -->
+    <section class="slide slide--light" data-slide="7" data-title="Por qué escribimos feat, fix y docs" aria-labelledby="s7-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s5-title" class="slide-title">El historial en los commits: <code>feat:</code>, <code>fix:</code>, <code>docs:</code></h2>
+          <h2 id="s7-title" class="slide-title">El historial en los commits: <code>feat:</code>, <code>fix:</code>, <code>docs:</code></h2>
           <p class="slide-lead">Un prefijo claro dice al instante qué pasó en el proyecto, tanto para nosotros como para la IA.</p>
         </header>
 
@@ -241,11 +310,11 @@
       </div>
     </section>
 
-    <!-- LÁMINA 6: QUÉ ES UN PULL REQUEST -->
-    <section class="slide slide--light" data-slide="6" data-title="Qué es un Pull Request (PR)" aria-labelledby="s6-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 8: QUÉ ES UN PULL REQUEST -->
+    <section class="slide slide--light" data-slide="8" data-title="Qué es un Pull Request (PR)" aria-labelledby="s8-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s6-title" class="slide-title">¿Qué es un Pull Request (PR)?</h2>
+          <h2 id="s8-title" class="slide-title">¿Qué es un Pull Request (PR)?</h2>
           <p class="slide-lead"><strong>PR</strong> significa <em>Pull Request</em> (“solicitud de extracción”): pides al proyecto que revise tus cambios y los integre en la rama compartida.</p>
         </header>
 
@@ -273,11 +342,11 @@
       </div>
     </section>
 
-    <!-- LÁMINA 7: LA AUTOPISTA DE 3 RAMAS -->
-    <section class="slide slide--light" data-slide="7" data-title="Las 3 ramas: develop, staging y main" aria-labelledby="s7-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 9: LA AUTOPISTA DE 3 RAMAS -->
+    <section class="slide slide--light" data-slide="9" data-title="Las 3 ramas: develop, staging y main" aria-labelledby="s9-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s7-title" class="slide-title">El camino de cada cambio: <code>develop</code> → <code>staging</code> → <code>main</code></h2>
+          <h2 id="s9-title" class="slide-title">El camino de cada cambio: <code>develop</code> → <code>staging</code> → <code>main</code></h2>
           <p class="slide-lead">Cada cambio atraviesa tres entornos antes de mostrarse al público del colegio.</p>
         </header>
 
@@ -347,11 +416,11 @@
       </div>
     </section>
 
-    <!-- LÁMINA 8: GITHUB ACTIONS -->
-    <section class="slide slide--light" data-slide="8" data-title="GitHub Actions: revisión automática" aria-labelledby="s8-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 10: GITHUB ACTIONS -->
+    <section class="slide slide--light" data-slide="10" data-title="GitHub Actions: revisión automática" aria-labelledby="s10-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s8-title" class="slide-title">GitHub Actions: nuestro revisor automático</h2>
+          <h2 id="s10-title" class="slide-title">GitHub Actions: nuestro revisor automático</h2>
           <p class="slide-lead">Antes de aprobar un Pull Request o subir a producción, un robot ejecuta verificaciones automáticas en segundos.</p>
         </header>
 
@@ -391,11 +460,11 @@
       </div>
     </section>
 
-    <!-- LÁMINA 9: HISTORIAL DE VERSIONES -->
-    <section class="slide slide--light" data-slide="9" data-title="Por qué versionamos en Web y Apps" aria-labelledby="s9-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 11: HISTORIAL DE VERSIONES -->
+    <section class="slide slide--light" data-slide="11" data-title="Por qué versionamos en Web y Apps" aria-labelledby="s11-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s9-title" class="slide-title">¿Por qué llevar un historial de versiones?</h2>
+          <h2 id="s11-title" class="slide-title">¿Por qué llevar un historial de versiones?</h2>
           <p class="slide-lead">Para saber exactamente qué entrega está corriendo en el servidor o en cada teléfono, comunicar mejoras y volver atrás si algo falla.</p>
         </header>
 
@@ -422,28 +491,27 @@
       </div>
     </section>
 
-    <!-- LÁMINA 10: ORGANIZACIÓN GITHUB + BITWARDEN -->
-    <section class="slide slide--light" data-slide="10" data-title="GitHub del colegio y Bitwarden" aria-labelledby="s10-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 12: ARCHIVOS EN GITHUB VS BITWARDEN -->
+    <section class="slide slide--light" data-slide="12" data-title="Qué va en GitHub vs Bitwarden" aria-labelledby="s12-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s10-title" class="slide-title">Orden en GitHub y claves en Bitwarden</h2>
-          <p class="slide-lead">El código pertenece al Colegio Gonzaga y las contraseñas nunca viajan por chat ni viven dentro del repositorio.</p>
+          <h2 id="s12-title" class="slide-title">¿Qué va en GitHub y qué va en Bitwarden?</h2>
+          <p class="slide-lead">El código vive en GitHub; las contraseñas, llaves y accesos viven cifrados aparte en Bitwarden.</p>
         </header>
 
         <div class="two-cols">
           <article class="col-block">
             <h3>En GitHub (<code>gonzaga-inteligencia-digital</code>)</h3>
-            <p>Solo guardamos código, flujos y plantillas limpias. Si alguien cambia de proyecto, el código sigue bajo la cuenta del colegio.</p>
+            <p>Solo guardamos código, flujos y plantillas limpias. Nunca contraseñas reales.</p>
 
             <figure class="clean-diagram clean-diagram--compact">
-              <svg viewBox="0 0 460 208" role="img" aria-labelledby="s10-git-title">
-                <title id="s10-git-title">Referencia visual de archivos permitidos en un repositorio de GitHub sin contraseñas</title>
+              <svg viewBox="0 0 460 208" role="img" aria-labelledby="s12-git-title">
+                <title id="s12-git-title">Referencia visual de archivos permitidos en un repositorio de GitHub sin contraseñas</title>
                 <rect x="1" y="1" width="458" height="206" rx="10" fill="#FFFFFF" stroke="#E1E7F0" stroke-width="1.5"/>
                 <rect x="1" y="1" width="458" height="36" rx="10" fill="#123F85"/>
                 <rect x="1" y="25" width="458" height="12" fill="#123F85"/>
                 <text x="16" y="24" class="svg-ui-head" fill="#FFFFFF">github.com / gonzaga-inteligencia-digital</text>
 
-                <!-- Filas de archivos -->
                 <path d="M18 52h11l3 3h10v13H18z" fill="#123F85" opacity="0.85"/>
                 <text x="50" y="65" class="svg-mono" fill="#1E2A3B">.github/workflows/</text>
                 <text x="245" y="65" class="svg-ui-sub" fill="#526071">pruebas y deploy</text>
@@ -467,17 +535,16 @@
 
           <article class="col-block col-block--accent">
             <h3>En Bitwarden (Bóveda compartida)</h3>
-            <p>Las claves se organizan por carpetas y rol. <strong>Regla clave:</strong> las llaves y accesos de pruebas (QA) nunca son los de Producción.</p>
+            <p>Las claves se organizan por carpetas y rol. <strong>Regla clave:</strong> las llaves de pruebas (QA) nunca son las de Producción.</p>
 
             <figure class="clean-diagram clean-diagram--compact">
-              <svg viewBox="0 0 460 208" role="img" aria-labelledby="s10-bw-title">
-                <title id="s10-bw-title">Referencia visual de carpetas cifradas en Bitwarden separando QA y Producción</title>
+              <svg viewBox="0 0 460 208" role="img" aria-labelledby="s12-bw-title">
+                <title id="s12-bw-title">Referencia visual de carpetas cifradas en Bitwarden separando QA y Producción</title>
                 <rect x="1" y="1" width="458" height="206" rx="10" fill="#FFFFFF" stroke="#E1E7F0" stroke-width="1.5"/>
                 <rect x="1" y="1" width="458" height="36" rx="10" fill="#0B2B5E"/>
                 <rect x="1" y="25" width="458" height="12" fill="#0B2B5E"/>
                 <text x="16" y="24" class="svg-ui-head" fill="#FFFFFF">Bitwarden · Inventario Colegio Gonzaga</text>
 
-                <!-- Carpetas Bitwarden -->
                 <path d="M18 52h11l3 3h10v13H18z" fill="#0B2B5E"/>
                 <text x="50" y="65" class="svg-ui-bold" fill="#1E2A3B">Servidor</text>
                 <text x="200" y="65" class="svg-mono-sm" fill="#526071">pagos_qa · pagos_prod</text>
@@ -502,11 +569,11 @@
       </div>
     </section>
 
-    <!-- LÁMINA 11: CÓMO PEDIRLE TRABAJO A TU IA -->
-    <section class="slide slide--light" data-slide="11" data-title="Qué pedirle a tu IA" aria-labelledby="s11-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 13: CÓMO PEDIRLE TRABAJO A TU IA -->
+    <section class="slide slide--light" data-slide="13" data-title="Qué pedirle a tu IA" aria-labelledby="s13-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s11-title" class="slide-title">Cómo darle instrucciones exactas a tu IA</h2>
+          <h2 id="s13-title" class="slide-title">Cómo darle instrucciones exactas a tu IA</h2>
           <p class="slide-lead">Codex, Claude, Gemini o Kimi ejecutan el trabajo en Git, pero tú defines paso a paso cómo deben hacerlo.</p>
         </header>
 
@@ -538,13 +605,13 @@
       </div>
     </section>
 
-    <!-- LÁMINA 12: CIERRE Y ACUERDOS -->
-    <section class="slide slide--closing" data-slide="12" data-title="Acuerdos de hoy" aria-labelledby="s12-title" aria-hidden="true" hidden>
+    <!-- LÁMINA 14: CIERRE Y ACUERDOS -->
+    <section class="slide slide--closing" data-slide="14" data-title="Acuerdos de hoy" aria-labelledby="s14-title" aria-hidden="true" hidden>
       <svg class="hero-pattern" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#gonzaga-chevron)"/></svg>
 
       <div class="slide-inner closing-grid">
         <div>
-          <h2 id="s12-title" class="closing-title">4 acuerdos desde hoy</h2>
+          <h2 id="s14-title" class="closing-title">4 acuerdos desde hoy</h2>
           <div class="accent-bar" aria-hidden="true"></div>
 
           <ol class="agreements-clean">
@@ -571,7 +638,7 @@
       <span>Anterior</span>
     </button>
 
-    <span class="nav-status" id="bottom-counter" aria-hidden="true">1 de 12</span>
+    <span class="nav-status" id="bottom-counter" aria-hidden="true">1 de 14</span>
 
     <button type="button" class="nav-btn nav-btn--next" id="btn-next" aria-label="Siguiente diapositiva">
       <span>Siguiente</span>
