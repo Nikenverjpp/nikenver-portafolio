@@ -608,6 +608,10 @@ code {
   background: var(--superficie);
   border-radius: 12px;
 }
+.clean-diagram--compact {
+  margin-top: 0.85rem;
+  padding: 0.55rem;
+}
 .clean-diagram svg {
   width: 100%;
   height: auto;
@@ -622,6 +626,36 @@ code {
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
+}
+.svg-ui-head {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+}
+.svg-ui-bold {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+}
+.svg-ui-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.svg-ui-note {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.svg-mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.svg-mono-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 /* Carriles simples (Slide 4) */
