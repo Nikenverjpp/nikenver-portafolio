@@ -176,7 +176,7 @@
       <div class="slide-inner">
         <header class="slide-header">
           <h2 id="s4-title" class="slide-title">¿Por qué cada tarea usa su propia rama?</h2>
-          <p class="slide-lead">Cuatro personas y sus agentes de IA no pueden escribir encima del mismo archivo al mismo tiempo.</p>
+          <p class="slide-lead">Cuando varias personas y sus agentes de IA trabajan a la vez, nadie debe escribir encima del archivo de otro compañero.</p>
         </header>
 
         <div class="lanes-simple">
@@ -193,8 +193,8 @@
             <span>Documentación o notas (como en <em>Admon</em>) en un carril limpio.</span>
           </div>
           <div class="lane-row">
-            <code>feature/idea-rector</code>
-            <span>Prototipos con IA probados aparte antes de tocar el sistema oficial.</span>
+            <code>feature/nuevo-portal</code>
+            <span>Prototipos o vistas nuevas probadas aparte antes de integrarse.</span>
           </div>
         </div>
 
@@ -216,6 +216,8 @@
           <div><code class="tag-neutral">docs:</code><span>Manuales o notas</span></div>
           <div><code class="tag-neutral">chore:</code><span>Orden o limpieza</span></div>
         </div>
+
+        <p class="muted-note"><strong>Nota:</strong> Estos son los más usados, pero existen otros prefijos estándar según el caso (<code>refactor:</code>, <code>test:</code>, <code>ci:</code>, <code>build:</code>, <code>perf:</code>, <code>style:</code>, <code>revert:</code>).</p>
 
         <div class="two-cols comparison-clean">
           <div class="col-block">
@@ -244,29 +246,29 @@
       <div class="slide-inner">
         <header class="slide-header">
           <h2 id="s6-title" class="slide-title">¿Qué es un Pull Request (PR)?</h2>
-          <p class="slide-lead">Es la puerta de revisión antes de meter cambios al proyecto compartido.</p>
+          <p class="slide-lead"><strong>PR</strong> significa <em>Pull Request</em> (“solicitud de extracción”): pides al proyecto que revise tus cambios y los integre en la rama compartida.</p>
         </header>
 
         <ol class="steps-row">
           <li>
             <span class="step-num">1</span>
-            <h3>Terminas tu rama</h3>
-            <p>Tú o tu IA completan la tarea y confirman que funciona.</p>
+            <h3>Solicitas la integración</h3>
+            <p>Dejas tu rama lista (<code>feature/...</code>) y pides unirla a <code>develop</code> en vez de empujar cambios a la fuerza.</p>
           </li>
           <li>
             <span class="step-num">2</span>
-            <h3>Abres el PR</h3>
-            <p>GitHub muestra línea por línea qué entra y qué sale.</p>
+            <h3>GitHub muestra qué cambia</h3>
+            <p>Presenta línea por línea lo que agregaste o quitaste, antes de tocar el código principal.</p>
           </li>
           <li>
             <span class="step-num step-num--red">3</span>
-            <h3>Un humano aprueba</h3>
-            <p>Revisamos en 2 minutos y recién ahí autorizamos unir el código.</p>
+            <h3>Revisar y hacer Merge</h3>
+            <p>Un compañero revisa que todo esté en orden y pulsa <strong>Merge</strong>; recién ahí entra al proyecto común.</p>
           </li>
         </ol>
 
         <blockquote class="clean-quote">
-          “La IA programa y prepara el Pull Request, pero <strong>nunca</strong> lo fusiona sola sin revisión humana.”
+          Es como entregar un documento a revisión antes de publicarlo: <strong>la IA prepara el PR, pero una persona decide si se integra.</strong>
         </blockquote>
       </div>
     </section>
@@ -375,7 +377,7 @@
         <div class="two-cols">
           <article class="col-block">
             <h3>Organización oficial en GitHub</h3>
-            <p>Todos nuestros sistemas viven bajo <code>gonzaga-inteligencia-digital</code> con acceso según el rol de cada compañero y del Rector.</p>
+            <p>Todos nuestros sistemas viven bajo <code>gonzaga-inteligencia-digital</code> con acceso organizado por proyecto y rol para todo el equipo de desarrollo.</p>
             <p class="muted-note">Si alguien cambia de tarea, el proyecto sigue seguro dentro del colegio.</p>
           </article>
 
