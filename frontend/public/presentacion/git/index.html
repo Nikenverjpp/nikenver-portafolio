@@ -278,7 +278,7 @@
       <div class="slide-inner">
         <header class="slide-header">
           <h2 id="s7-title" class="slide-title">El camino de cada cambio: <code>develop</code> → <code>staging</code> → <code>main</code></h2>
-          <p class="slide-lead">Cada cambio pasa por tres estaciones antes de llegar al público del colegio.</p>
+          <p class="slide-lead">Cada cambio atraviesa tres entornos antes de mostrarse al público del colegio.</p>
         </header>
 
         <div class="pipeline-minimal">
@@ -287,7 +287,19 @@
               <code>develop</code>
               <span class="pipe-tag">Trabajo diario</span>
             </div>
-            <p>Aquí se juntan las ramas nuevas del equipo una vez aprobado su PR.</p>
+            <p>Mesa común donde se unen las ramas aprobadas del equipo.</p>
+            <svg class="mini-browser" viewBox="0 0 280 106" role="img" aria-label="Vista previa interna de desarrollo en rama develop">
+              <rect x="1" y="1" width="278" height="104" rx="8" fill="#FFFFFF" stroke="#E1E7F0" stroke-width="1.5"/>
+              <rect x="1" y="1" width="278" height="22" rx="8" fill="#EEF2F8"/>
+              <rect x="1" y="15" width="278" height="8" fill="#EEF2F8"/>
+              <circle cx="14" cy="12" r="3" fill="#CBD5E1"/>
+              <circle cx="24" cy="12" r="3" fill="#CBD5E1"/>
+              <text x="36" y="15" class="svg-browser-url" fill="#526071">dev · integración interna</text>
+              <rect x="14" y="34" width="120" height="10" rx="4" fill="#123F85" opacity="0.22"/>
+              <rect x="14" y="52" width="252" height="18" rx="5" fill="#EAF1FD"/>
+              <text x="22" y="65" class="svg-browser-txt" fill="#0B2B5E">+ Nuevo módulo integrado</text>
+              <rect x="14" y="78" width="90" height="14" rx="4" fill="#E1E7F0"/>
+            </svg>
           </article>
 
           <span class="pipe-arrow" aria-hidden="true">→</span>
@@ -297,7 +309,18 @@
               <code>staging</code>
               <span class="pipe-tag">Pruebas (QA)</span>
             </div>
-            <p>Se publica en páginas de prueba (<code>qa.admon</code>, <code>qa.pagos</code>, <code>qa.donaciones</code>). <strong>Si algo falla aquí, se frena.</strong></p>
+            <p>Se despliega a una página de prueba real. <strong>Si falla aquí, se frena.</strong></p>
+            <svg class="mini-browser" viewBox="0 0 280 106" role="img" aria-label="Simulación de página de pruebas QA en staging con datos ficticios">
+              <rect x="1" y="1" width="278" height="104" rx="8" fill="#FFFFFF" stroke="#123F85" stroke-width="1.5"/>
+              <rect x="1" y="1" width="278" height="22" rx="8" fill="#123F85"/>
+              <rect x="1" y="15" width="278" height="8" fill="#123F85"/>
+              <text x="12" y="15" class="svg-browser-url" fill="#FFFFFF">qa.pagos.colegiogonzaga.org.ve</text>
+              <rect x="12" y="31" width="256" height="18" rx="4" fill="#FFF4E5" stroke="#F59E0B" stroke-width="1"/>
+              <text x="140" y="43" text-anchor="middle" class="svg-browser-badge" fill="#92400E">ENTORNO QA · DATOS DE PRUEBA</text>
+              <rect x="12" y="56" width="160" height="10" rx="4" fill="#E1E7F0"/>
+              <rect x="12" y="74" width="110" height="20" rx="5" fill="#123F85"/>
+              <text x="67" y="88" text-anchor="middle" class="svg-browser-btn" fill="#FFFFFF">Probar pago</text>
+            </svg>
           </article>
 
           <span class="pipe-arrow" aria-hidden="true">→</span>
@@ -307,7 +330,18 @@
               <code>main</code>
               <span class="pipe-tag pipe-tag--red">Producción</span>
             </div>
-            <p>La versión estable que usan representantes, docentes y administración en vivo.</p>
+            <p>Portal oficial en vivo para familias, docentes y administración.</p>
+            <svg class="mini-browser" viewBox="0 0 280 106" role="img" aria-label="Portal oficial en producción sobre rama main">
+              <rect x="1" y="1" width="278" height="104" rx="8" fill="#FFFFFF" stroke="#C11734" stroke-width="1.5"/>
+              <rect x="1" y="1" width="278" height="22" rx="8" fill="#0B2B5E"/>
+              <rect x="1" y="15" width="278" height="8" fill="#0B2B5E"/>
+              <text x="12" y="15" class="svg-browser-url" fill="#FFFFFF">pagos.colegiogonzaga.org.ve</text>
+              <rect x="12" y="31" width="256" height="18" rx="4" fill="#EBF7F1"/>
+              <text x="140" y="43" text-anchor="middle" class="svg-browser-badge" fill="#0F6D45">PORTAL OFICIAL EN VIVO</text>
+              <rect x="12" y="56" width="170" height="10" rx="4" fill="#E1E7F0"/>
+              <rect x="12" y="74" width="118" height="20" rx="5" fill="#C11734"/>
+              <text x="71" y="88" text-anchor="middle" class="svg-browser-btn" fill="#FFFFFF">Pagar mensualidad</text>
+            </svg>
           </article>
         </div>
       </div>
@@ -318,22 +352,41 @@
       <div class="slide-inner">
         <header class="slide-header">
           <h2 id="s8-title" class="slide-title">GitHub Actions: nuestro revisor automático</h2>
-          <p class="slide-lead">Cada vez que alguien sube código, un proceso automático revisa lo básico antes de aprobar.</p>
+          <p class="slide-lead">Antes de aprobar un Pull Request o subir a producción, un robot ejecuta verificaciones automáticas en segundos.</p>
         </header>
 
-        <div class="three-cols">
-          <article class="clean-item">
-            <h3>Detecta claves olvidadas</h3>
-            <p>En <em>Donaciones</em>, bloquea el pase si alguien dejó por error una contraseña o API Key en el código.</p>
-          </article>
-          <article class="clean-item">
-            <h3>Prueba funciones y pantallas</h3>
-            <p>En <em>Pagos</em>, verifica que el sistema compile y funcione bien tanto en computadora como en celular.</p>
-          </article>
-          <article class="clean-item clean-item--accent">
-            <h3>Protege producción</h3>
-            <p>Para pasar a producción real exige confirmación manual y respalda la base de datos antes de actualizar.</p>
-          </article>
+        <div class="actions-mock" role="region" aria-label="Ejemplo visual de verificaciones de GitHub Actions en un Pull Request">
+          <div class="actions-mock-head">
+            <span class="actions-pr-tag">PR #45 · Verificaciones automáticas</span>
+            <span class="actions-status-pill">Todo en verde</span>
+          </div>
+
+          <ul class="actions-checks">
+            <li>
+              <span class="check-icon check-icon--ok" aria-hidden="true">✓</span>
+              <div class="check-copy">
+                <strong>Barrido anti-secretos</strong>
+                <span>Revisa que no se haya subido ninguna clave o archivo <code>.env</code> <em>(Donaciones)</em>.</span>
+              </div>
+              <span class="check-badge check-badge--ok">Aprobado</span>
+            </li>
+            <li>
+              <span class="check-icon check-icon--ok" aria-hidden="true">✓</span>
+              <div class="check-copy">
+                <strong>Pruebas en computadora y celular</strong>
+                <span>Verifica que el sistema compile y las pantallas funcionen sin romperse <em>(Pagos)</em>.</span>
+              </div>
+              <span class="check-badge check-badge--ok">Aprobado</span>
+            </li>
+            <li>
+              <span class="check-icon check-icon--lock" aria-hidden="true">!</span>
+              <div class="check-copy">
+                <strong>Candado hacia Producción (<code>main</code>)</strong>
+                <span>Respalda la base de datos y exige confirmación manual antes de actualizar el servidor real.</span>
+              </div>
+              <span class="check-badge check-badge--lock">Aprobación manual</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -453,29 +506,35 @@
     <section class="slide slide--light" data-slide="11" data-title="Qué pedirle a tu IA" aria-labelledby="s11-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s11-title" class="slide-title">Cómo darle instrucciones a tu IA</h2>
-          <p class="slide-lead">Codex, Claude, Gemini o Kimi hacen el trabajo técnico, pero tú marcas los límites.</p>
+          <h2 id="s11-title" class="slide-title">Cómo darle instrucciones exactas a tu IA</h2>
+          <p class="slide-lead">Codex, Claude, Gemini o Kimi ejecutan el trabajo en Git, pero tú defines paso a paso cómo deben hacerlo.</p>
         </header>
 
         <div class="prompts-stack">
           <div class="prompt-row">
             <div class="prompt-meta">
-              <h3>Al empezar una tarea</h3>
+              <h3>1. Al iniciar cualquier tarea (sin pisar código)</h3>
               <button type="button" class="btn-copy" data-copy-target="prompt-1">Copiar</button>
             </div>
-            <p id="prompt-1" class="prompt-quote">“Antes de editar código, lee README.md y CLAUDE.md. Crea una rama nueva llamada feature/[nombre] desde develop y trabaja solo ahí.”</p>
+            <p id="prompt-1" class="prompt-quote">“Lee README.md y CLAUDE.md antes de editar. Actualiza la rama develop, crea una rama nueva llamada feature/[nombre-corto] desde ahí y trabaja solo en esa rama sin tocar staging ni main.”</p>
           </div>
 
           <div class="prompt-row">
             <div class="prompt-meta">
-              <h3>Al terminar y subir cambios</h3>
+              <h3>2. Al terminar y preparar el Pull Request</h3>
               <button type="button" class="btn-copy" data-copy-target="prompt-2">Copiar</button>
             </div>
-            <p id="prompt-2" class="prompt-quote">“Verifica que no queden claves sueltas, haz commits claros (feat:, fix:, docs:) en español y abre un Pull Request hacia develop sin fusionarlo.”</p>
+            <p id="prompt-2" class="prompt-quote">“Ejecuta las pruebas locales y verifica que no queden claves ni archivos .env. Haz commits claros en español usando feat:, fix: o docs:, sube la rama y abre un Pull Request hacia develop explicando qué cambió y qué probaste.”</p>
+          </div>
+
+          <div class="prompt-row">
+            <div class="prompt-meta">
+              <h3>3. Límite de seguridad y versionado</h3>
+              <button type="button" class="btn-copy" data-copy-target="prompt-3">Copiar</button>
+            </div>
+            <p id="prompt-3" class="prompt-quote">“No hagas merge automático ni empujes directo a develop, staging o main. Si el cambio requiere nueva versión, indícame qué número SemVer corresponde y espera mi aprobación antes de integrarlo.”</p>
           </div>
         </div>
-
-        <p class="takeaway-line takeaway-line--red"><strong>Nunca permitido a una IA:</strong> fusionar cambios directo en <code>staging</code> o <code>main</code>, ni subir archivos <code>.env</code> con contraseñas.</p>
       </div>
     </section>
 

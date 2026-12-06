@@ -872,8 +872,133 @@ code {
   color: var(--rojo);
 }
 .pipe-step p {
+  margin: 0 0 0.75rem;
+  font-size: 0.94rem;
+}
+
+.mini-browser {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.svg-browser-url {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.svg-browser-badge {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.svg-browser-txt {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.svg-browser-btn {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Mockup limpio GitHub Actions (Lámina 8) */
+.actions-mock {
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--blanco);
+}
+
+.actions-mock-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem;
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+.actions-pr-tag {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.actions-status-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #EBF7F1;
+  color: var(--verde);
+}
+
+.actions-checks {
   margin: 0;
-  font-size: 0.95rem;
+  padding: 0;
+  list-style: none;
+}
+
+.actions-checks li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.95rem 1.1rem;
+  border-top: 1px solid var(--linea);
+}
+
+.check-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.check-icon--ok {
+  background: #EBF7F1;
+  color: var(--verde);
+}
+.check-icon--lock {
+  background: var(--rojo-suave);
+  color: var(--rojo);
+}
+
+.check-copy {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.check-copy strong {
+  color: var(--tinta);
+  font-size: 0.98rem;
+}
+.check-copy span {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.check-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+}
+.check-badge--ok {
+  background: #EBF7F1;
+  color: var(--verde);
+}
+.check-badge--lock {
+  background: var(--rojo-suave);
+  color: var(--rojo-oscuro);
 }
 
 .version-example {
