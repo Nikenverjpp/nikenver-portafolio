@@ -339,28 +339,31 @@
     </section>
 
     <!-- LÁMINA 9: HISTORIAL DE VERSIONES -->
-    <section class="slide slide--light" data-slide="9" data-title="Versiones en Web y Apps" aria-labelledby="s9-title" aria-hidden="true" hidden>
+    <section class="slide slide--light" data-slide="9" data-title="Por qué versionamos en Web y Apps" aria-labelledby="s9-title" aria-hidden="true" hidden>
       <div class="slide-inner">
         <header class="slide-header">
-          <h2 id="s9-title" class="slide-title">Historial de versiones: <code>v1.9.0</code> y apps móviles</h2>
-          <p class="slide-lead">Numerar cada versión nos permite saber exactamente qué tiene instalado cada servidor o teléfono.</p>
+          <h2 id="s9-title" class="slide-title">¿Por qué llevar un historial de versiones?</h2>
+          <p class="slide-lead">Para saber exactamente qué entrega está corriendo en el servidor o en cada teléfono, comunicar mejoras y volver atrás si algo falla.</p>
         </header>
 
         <div class="two-cols">
           <article class="col-block">
-            <h3>En sistemas web (ej. <em>Donaciones</em>)</h3>
-            <p class="version-example"><code>1</code>.<code>9</code>.<code>0</code></p>
+            <h3>En sistemas web (ej. <em>Donaciones</em>: <code>1.9.0</code>)</h3>
             <ul class="clean-list">
-              <li><strong>Primer número (1):</strong> cambio grande o rediseño completo.</li>
-              <li><strong>Segundo número (9):</strong> función nueva compatible (<code>v1.8.0 → v1.9.0</code>).</li>
-              <li><strong>Tercer número (0):</strong> arreglo rápido de un fallo (<code>v1.4.0 → v1.4.1</code>).</li>
+              <li><strong>Mayor (1):</strong> cambio grande o rediseño completo.</li>
+              <li><strong>Menor (9):</strong> función nueva sin dañar lo anterior (<code>v1.8.0 → v1.9.0</code>).</li>
+              <li><strong>Parche (0):</strong> arreglo rápido de un fallo (<code>v1.4.0 → v1.4.1</code>).</li>
             </ul>
+            <p class="muted-note">Si un usuario reporta un error, sabemos al instante en qué versión ocurrió y a cuál regresar.</p>
           </article>
 
           <article class="col-block col-block--accent">
-            <h3>En apps de celular (ej. <em>Radio Gonzaga</em>)</h3>
-            <p class="version-example"><code>0.6.8</code> + <code>2015</code></p>
-            <p>Además de la versión visible (<code>0.6.8</code>), Android usa un número interno oculto (<code>2015</code>) que <strong>siempre debe subir</strong> para que el teléfono permita actualizar la app.</p>
+            <h3>¿Por qué es clave en apps de teléfono? (ej. <em>Radio Gonzaga</em>)</h3>
+            <ul class="clean-list">
+              <li><strong>Cada teléfono guarda su copia:</strong> en la web todos ven lo último al recargar; en móvil conviven versiones viejas y nuevas al mismo tiempo.</li>
+              <li><strong>Permite dar soporte real:</strong> sabes si quien reporta usa una app desactualizada.</li>
+              <li><strong>Exigencia de actualización:</strong> cada compilación debe subir su número de versión (ej. <code>0.6.8</code>, build <code>2015</code>) para que Android reconozca e instale la nueva encima de la anterior.</li>
+            </ul>
           </article>
         </div>
       </div>
