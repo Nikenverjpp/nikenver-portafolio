@@ -131,6 +131,11 @@ export const UI_STRINGS: Record<string, LocalizedText> = {
     es: 'No se pudo generar el PDF, intenta de nuevo',
     en: 'Could not generate the PDF, try again',
   },
+  'about.musicTitle': { es: 'Lo que estoy escuchando', en: 'Now playing' },
+  'about.musicSubtitle': {
+    es: 'Un álbum que acompaña mis sesiones de código.',
+    en: 'An album that soundtracks my coding sessions.',
+  },
 
   'contact.eyebrow': { es: 'Contacto', en: 'Contact' },
   'contact.title': { es: 'Hablemos', en: "Let's talk" },
