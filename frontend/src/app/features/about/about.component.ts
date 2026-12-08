@@ -144,6 +144,27 @@ import { CvPdfService } from '@core/pdf/cv-pdf.service';
           }
         </div>
       </section>
+
+      <section class="mt-16" appRevealOnScroll>
+        <h2 class="section-title">{{ 'about.musicTitle' | t: locale.locale() }}</h2>
+        <p class="mt-2 mb-6 text-sm text-text-secondary">
+          {{ 'about.musicSubtitle' | t: locale.locale() }}
+        </p>
+        <div class="card-surface p-2 sm:p-3">
+          <iframe
+            data-testid="embed-iframe"
+            title="Spotify album player"
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/album/6bE9tPrOzoWDfLt6A9JLtK?utm_source=generator&theme=0&si=35e53b5e7d674995"
+            width="100%"
+            height="352"
+            frameBorder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
     </section>
   `,
 })
