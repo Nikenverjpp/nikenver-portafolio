@@ -7,6 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@core': fromSrc('core'),
+      '@env': fromSrc('../environments'),
       '@shared': fromSrc('shared'),
       '@components': fromSrc('shared/components'),
       '@features': fromSrc('features'),

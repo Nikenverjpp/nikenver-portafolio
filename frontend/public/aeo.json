@@ -83,21 +83,6 @@
       "highlights": "Tienda con renderizado en servidor, ficha olfativa, cuentas de cliente y pedidos por WhatsApp"
     },
     {
-      "name": "Axsence - E-commerce de Perfumería de Autor",
-      "type": "E-commerce",
-      "status": "En producción",
-      "stack": [
-        "Angular",
-        "Laravel",
-        "PostgreSQL",
-        "Tailwind CSS",
-        "Filament",
-        "CI/CD"
-      ],
-      "url": "https://axsence.web.app/",
-      "highlights": "Diagnóstico olfativo, layering y checkout multi-moneda para perfumería árabe de lujo"
-    },
-    {
       "name": "Colegio Gonzaga - Sistema de Donaciones: Pasarela y Panel",
       "type": "Sistema de gestión",
       "status": "En producción",

@@ -161,7 +161,7 @@ Este documento provee el contexto técnico exhaustivo sobre Nikenver Pulgar, su 
 - **Resultados**: El 1 de noviembre de 2026 la reescritura pasaba 50 pruebas en PHPUnit, 112 de 112 comparaciones de paridad y 22 de 22 pruebas de humo sobre Apache. Todavía no se despliega: el enlace lleva a la versión actual en producción.
 - **Aporte propio de Nikenver**: Estoy a cargo del sistema en el colegio, y escribí la reescritura completa en Next.js y Laravel. Otro desarrollador del equipo creó el proyecto y programó la versión que hoy está en producción, y también el rediseño que porté a Next.js.
 - **Stack**: Next.js, React, Laravel, MySQL, Tailwind CSS, TypeScript
-- **Enlace**: https://form.colegiogonzaga.org.ve/
+- **Enlace**: https://formularios.colegiogonzaga.org.ve/
 
 ### Sitio del Colegio Gonzaga - Velocidad y SEO
 - **Tipo**: Sitio web, Infraestructura

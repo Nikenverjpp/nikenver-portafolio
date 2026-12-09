@@ -99,7 +99,7 @@ import { TranslatePipe } from '@core/i18n/translate.pipe';
         </article>
         <article class="card-surface col-span-2 p-4 sm:p-6 lg:col-span-1">
           <p class="font-sans text-xs text-text-muted">{{ 'home.statStackLabel' | t: locale.locale() }}</p>
-          <p class="mt-2 font-display text-lg text-text-primary">Angular / Laravel / PostgreSQL</p>
+          <p class="mt-2 font-display text-lg text-text-primary">Angular / Next.js / NestJS</p>
         </article>
       </section>
     </section>

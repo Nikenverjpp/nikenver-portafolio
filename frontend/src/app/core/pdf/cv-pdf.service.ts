@@ -49,9 +49,10 @@ export class CvPdfService {
   private readonly projectApi = inject(ProjectService);
 
   async download(locale: Locale): Promise<void> {
-    const [experiences, projects] = await Promise.all([
+    const [experiences, projects, portraitDataUrl] = await Promise.all([
       firstValueFrom(this.experienceApi.list()),
       firstValueFrom(this.projectApi.list()),
+      this.loadPortrait(),
     ]);
 
     const [{ default: pdfMake }, { default: fontContainer }] = await Promise.all([
@@ -61,46 +62,139 @@ export class CvPdfService {
     pdfMake.addVirtualFileSystem(fontContainer.vfs);
     pdfMake.addFonts(fontContainer.fonts);
 
-    const docDefinition = this.buildDocDefinition(locale, experiences, projects);
+    const docDefinition = this.buildDocDefinition(locale, experiences, projects, portraitDataUrl);
     await pdfMake.createPdf(docDefinition).download(`nikenver-pulgar-cv-${locale}.pdf`);
+  }
+
+  private async loadPortrait(): Promise<string | undefined> {
+    let bitmap: ImageBitmap | undefined;
+    try {
+      const response = await fetch('/img/nikenver-pulgar.webp');
+      if (!response.ok) return undefined;
+      bitmap = await createImageBitmap(await response.blob());
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 320;
+      const context = canvas.getContext('2d');
+      if (!context) return undefined;
+      context.drawImage(bitmap, 0, 0, 320, 320);
+      return canvas.toDataURL('image/png');
+    } catch {
+      return undefined;
+    } finally {
+      bitmap?.close();
+    }
   }
 
   private buildDocDefinition(
     locale: Locale,
     experiences: Experience[],
     projects: Project[],
+    portraitDataUrl?: string,
   ): Record<string, unknown> {
+    const colors = {
+      ink: '#172B3A',
+      accent: '#0F766E',
+      body: '#334E5C',
+      muted: '#627D98',
+      rule: '#D9E2EC',
+    };
+    const labels = locale === 'es'
+      ? {
+          profile: 'Perfil profesional',
+          location: 'Maracaibo, Venezuela',
+          additional: 'Información adicional',
+          details: 'Trabajo remoto · Inglés básico · Vehículo propio',
+        }
+      : {
+          profile: 'Professional profile',
+          location: 'Maracaibo, Venezuela',
+          additional: 'Additional information',
+          details: 'Remote work · Basic English · Own vehicle',
+        };
+    const sectionHeader = (title: string) => ({
+      margin: [0, 11, 0, 6] as [number, number, number, number],
+      stack: [
+        {
+          text: title,
+          fontSize: 11.5,
+          bold: true,
+          color: colors.ink,
+          margin: [0, 0, 0, 3] as [number, number, number, number],
+        },
+        {
+          canvas: [
+            { type: 'line', x1: 0, y1: 0, x2: 511, y2: 0, lineWidth: 0.6, lineColor: colors.rule },
+          ],
+        },
+      ],
+    });
     const contact = environment.contact;
-    const portfolioHost = environment.siteUrl.replace(/^https?:\/\//, '');
     const contactLine = [
       { text: contact.email, link: `mailto:${contact.email}` },
       { text: '  ·  ' },
       { text: contact.phoneDisplay },
-      { text: '  ·  ' },
-      { text: portfolioHost, link: environment.siteUrl, color: '#0e7fbf', decoration: 'underline' },
-      { text: '  ·  ' },
-      { text: contact.linkedin.replace(/^https?:\/\//, ''), link: contact.linkedin, color: '#0e7fbf', decoration: 'underline' },
     ];
+    const professionalLinksLine = [
+      { text: locale === 'es' ? 'Portafolio: ' : 'Portfolio: ', bold: true },
+      { text: environment.siteUrl, link: environment.siteUrl, color: colors.accent, decoration: 'underline' },
+      { text: '  ·  ' },
+      { text: 'LinkedIn: ', bold: true },
+      { text: contact.linkedin, link: contact.linkedin, color: colors.accent, decoration: 'underline' },
+    ];
+    const identity = {
+      width: '*',
+      stack: [
+        { text: contact.name, fontSize: 24, bold: true, color: colors.ink },
+        {
+          text: t('home.role', locale),
+          fontSize: 11,
+          bold: true,
+          color: colors.accent,
+          margin: [0, 3, 0, 8] as [number, number, number, number],
+        },
+        { text: labels.location, fontSize: 9, color: colors.muted },
+        {
+          text: contactLine,
+          fontSize: 9,
+          color: colors.body,
+          margin: [0, 4, 0, 2] as [number, number, number, number],
+        },
+        {
+          text: professionalLinksLine,
+          fontSize: 8.5,
+          color: colors.body,
+          margin: [0, 0, 0, 2] as [number, number, number, number],
+        },
+      ],
+    };
+    const header = portraitDataUrl
+      ? {
+          columnGap: 16,
+          columns: [identity, { width: 74, image: portraitDataUrl, height: 74 }],
+        }
+      : identity;
 
     const summary = (['about.paragraph1', 'about.paragraph2', 'about.paragraph3'] as const).map((key) => ({
       text: boldRuns(t(key, locale)),
       fontSize: 9.5,
-      margin: [0, 0, 0, 6] as [number, number, number, number],
+      margin: [0, 0, 0, 5] as [number, number, number, number],
     }));
 
     const experienceBlocks = experiences.map((exp) => {
       const summaryText = exp.detail ?? exp.description;
       return {
-        margin: [0, 0, 0, 10] as [number, number, number, number],
+        unbreakable: true,
+        margin: [0, 0, 0, 8] as [number, number, number, number],
         stack: [
           {
             columnGap: 8,
             columns: [
               { text: exp.role[locale] ?? exp.role.es, bold: true, fontSize: 11, width: '*', alignment: 'left' },
-              { text: yearRange(exp, locale), alignment: 'right', color: '#666666', fontSize: 9, width: 'auto' },
+              { text: yearRange(exp, locale), alignment: 'right', color: colors.muted, fontSize: 9, width: 'auto' },
             ],
           },
-          { text: exp.company, italics: true, fontSize: 10, color: '#666666', alignment: 'left' },
+          { text: exp.company, italics: true, fontSize: 10, color: colors.muted, alignment: 'left' },
           ...(summaryText
             ? [
                 {
@@ -115,7 +209,7 @@ export class CvPdfService {
                 {
                   text: exp.stack.join('  ·  '),
                   fontSize: 8.5,
-                  color: '#0e7fbf',
+                  color: colors.accent,
                   alignment: 'left',
                   margin: [0, 3, 0, 0] as [number, number, number, number],
                 },
@@ -136,44 +230,20 @@ export class CvPdfService {
           ]
         : [];
 
-    const compactProjectBlock = (project: Project) => ({
-      unbreakable: true,
-      margin: [0, 0, 0, 6] as [number, number, number, number],
-      stack: [
-        {
-          columnGap: 8,
-          columns: [
-            {
-              width: '*',
-              alignment: 'left',
-              text: [
-                { text: project.title[locale] ?? project.title.es, bold: true, fontSize: 10 },
-                ...(project.tagline
-                  ? [{ text: `. ${project.tagline[locale] ?? project.tagline.es}`, fontSize: 9, color: '#666666' }]
-                  : []),
-              ],
-            },
-            {
-              text: project.year ? String(project.year) : '',
-              alignment: 'right',
-              color: '#666666',
-              fontSize: 9,
-              width: 'auto',
-            },
-          ],
-        },
-        ...contributionLine(project),
-      ],
-    });
-
-    const detailedProjectBlock = (project: Project) => {
+    const projectBlock = (project: Project) => {
       const title = project.title[locale] ?? project.title.es;
       const showCompany =
         Boolean(project.company) && !title.toLowerCase().includes(project.company!.toLowerCase());
       const hasDescription = Boolean(project.description);
+      const publicUrl = project.demo_url ?? project.links?.[0]?.url;
+      const publicLinkLabel = project.links?.[0]?.label[locale] ?? project.links?.[0]?.label.es;
+      const publicLinkText = publicUrl
+        ? `${!project.demo_url && publicLinkLabel ? `${publicLinkLabel}: ` : ''}${publicUrl.replace(/^https?:\/\//, '')}`
+        : '';
 
       return {
-        margin: [0, 0, 0, 10] as [number, number, number, number],
+        unbreakable: true,
+        margin: [0, 0, 0, 8] as [number, number, number, number],
         stack: [
           {
             columnGap: 8,
@@ -182,14 +252,14 @@ export class CvPdfService {
               {
                 text: project.year ? String(project.year) : '',
                 alignment: 'right',
-                color: '#666666',
+                color: colors.muted,
                 fontSize: 9,
                 width: 'auto',
               },
             ],
           },
           ...(showCompany
-            ? [{ text: project.company, italics: true, fontSize: 10, color: '#666666', alignment: 'left' }]
+            ? [{ text: project.company, italics: true, fontSize: 10, color: colors.muted, alignment: 'left' }]
             : []),
           ...(!hasDescription && project.tagline
             ? [
@@ -197,7 +267,7 @@ export class CvPdfService {
                   text: project.tagline[locale] ?? project.tagline.es,
                   italics: true,
                   fontSize: 9,
-                  color: '#666666',
+                  color: colors.muted,
                   margin: [0, 2, 0, 0] as [number, number, number, number],
                 },
               ]
@@ -216,69 +286,107 @@ export class CvPdfService {
                 {
                   text: project.stack.join('  ·  '),
                   fontSize: 8.5,
-                  color: '#0e7fbf',
+                  color: colors.accent,
                   alignment: 'left',
                   margin: [0, 3, 0, 0] as [number, number, number, number],
                 },
               ]
             : []),
-          ...(project.demo_url
+          ...(publicUrl
             ? [
                 {
-                  text: project.demo_url.replace(/^https?:\/\//, ''),
-                  link: project.demo_url,
+                  text: publicLinkText,
+                  link: publicUrl,
                   fontSize: 8.5,
-                  color: '#0e7fbf',
+                  color: colors.accent,
                   decoration: 'underline',
                   alignment: 'left',
                   margin: [0, 2, 0, 0] as [number, number, number, number],
                 },
               ]
-            : []),
+            : [
+                {
+                  text: locale === 'es' ? 'Sin enlace público' : 'No public link',
+                  italics: true,
+                  fontSize: 8.5,
+                  color: colors.muted,
+                  alignment: 'left',
+                  margin: [0, 2, 0, 0] as [number, number, number, number],
+                },
+              ]),
           ...contributionLine(project),
         ],
       };
     };
 
     const uniqueProjects = Array.from(new Map(projects.map((p) => [p.id, p])).values());
-    const projectBlocks = [
-      ...uniqueProjects.filter((project) => project.is_featured).map(detailedProjectBlock),
-      ...uniqueProjects.filter((project) => !project.is_featured).map(compactProjectBlock),
-    ];
+    const projectBlocks = uniqueProjects.map(projectBlock);
 
     const skillLines = SKILL_GROUPS.map((group) => ({
-      text: `${t(group.titleKey, locale)}: ${group.items.map((item) => skillName(item, locale)).join(', ')}`,
-      fontSize: 9.5,
+      text: [
+        { text: `${t(group.titleKey, locale)}: `, bold: true, color: colors.ink },
+        { text: group.items.map((item) => skillName(item, locale)).join(', ') },
+      ],
+      fontSize: 9,
       margin: [0, 2, 0, 0] as [number, number, number, number],
     }));
 
-    const courseBlocks = COURSE_GROUPS.flatMap((group) => [
-      { text: t(group.titleKey, locale), bold: true, fontSize: 10, margin: [0, 6, 0, 2] as [number, number, number, number] },
-      { ul: group.items.map((item) => item[locale] ?? item.es), fontSize: 9 },
-    ]);
+    const courseBlocks = COURSE_GROUPS.map((group) => ({
+      stack: [
+        {
+          text: t(group.titleKey, locale),
+          bold: true,
+          fontSize: 10,
+          margin: [0, 2, 0, 2] as [number, number, number, number],
+        },
+        { ul: group.items.map((item) => item[locale] ?? item.es), fontSize: 9 },
+      ],
+    }));
+
+    const sectionWithFirst = <T>(title: string, blocks: T[]) =>
+      blocks.length
+        ? [{ unbreakable: true, stack: [sectionHeader(title), blocks[0]] }, ...blocks.slice(1)]
+        : [sectionHeader(title)];
 
     return {
-      pageMargins: [40, 40, 40, 40] as [number, number, number, number],
-      defaultStyle: { font: 'Roboto', fontSize: 10, alignment: 'justify' },
-      styles: {
-        name: { fontSize: 20, bold: true, alignment: 'left' },
-        eyebrow: { fontSize: 11, color: '#0e7fbf', margin: [0, 2, 0, 0], alignment: 'left' },
-        sectionTitle: { fontSize: 13, bold: true, margin: [0, 14, 0, 6], alignment: 'left' },
+      pageSize: 'A4',
+      pageMargins: [42, 36, 42, 40] as [number, number, number, number],
+      defaultStyle: {
+        font: 'Roboto',
+        fontSize: 9.5,
+        alignment: 'left',
+        lineHeight: 1.15,
+        color: colors.body,
       },
+      info: {
+        title: 'Nikenver Pulgar - CV',
+        author: 'Nikenver Pulgar',
+        subject: locale === 'es' ? 'Currículum profesional Full Stack' : 'Full Stack professional resume',
+        keywords: 'Angular, Next.js, NestJS, Laravel, Full Stack',
+      },
+      footer: (currentPage: number, pageCount: number) => ({
+        margin: [42, 0, 42, 0] as [number, number, number, number],
+        columns: [
+          { text: 'Nikenver Pulgar · CV', fontSize: 8, color: colors.muted },
+          { text: `${currentPage} / ${pageCount}`, alignment: 'right', fontSize: 8, color: colors.muted },
+        ],
+      }),
       content: [
-        { text: contact.name, style: 'name' },
-        { text: t('about.eyebrow', locale), style: 'eyebrow' },
-        { text: contactLine, fontSize: 9.5, color: '#444444', alignment: 'left', margin: [0, 4, 0, 2] },
-        { text: t('about.workMeta', locale), fontSize: 9.5, color: '#444444', alignment: 'left', margin: [0, 0, 0, 12] },
+        header,
+        sectionHeader(labels.profile),
         ...summary,
-        { text: t('shared.experienceTitle', locale), style: 'sectionTitle' },
-        ...experienceBlocks,
-        { text: t('projects.title', locale), style: 'sectionTitle' },
-        ...projectBlocks,
-        { text: t('about.stackTitle', locale), style: 'sectionTitle' },
-        ...skillLines,
-        { text: t('about.coursesTitle', locale), style: 'sectionTitle' },
-        ...courseBlocks,
+        {
+          text: [
+            { text: `${labels.additional}: `, bold: true, color: colors.ink },
+            { text: labels.details, color: colors.body },
+          ],
+          fontSize: 9,
+          margin: [0, 2, 0, 0] as [number, number, number, number],
+        },
+        ...sectionWithFirst(t('shared.experienceTitle', locale), experienceBlocks),
+        ...sectionWithFirst(t('projects.title', locale), projectBlocks),
+        ...sectionWithFirst(t('about.stackTitle', locale), skillLines),
+        ...sectionWithFirst(t('about.coursesTitle', locale), courseBlocks),
       ],
     };
   }

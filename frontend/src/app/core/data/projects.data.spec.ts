@@ -91,6 +91,37 @@ describe('projects.data.json', () => {
       expect(projects.find((p) => p.slug === slug)?.contribution, slug).toBeDefined();
     }
   });
+
+  it('mantiene las URLs actuales y los enlaces del ecosistema Gonzaga', () => {
+    const form = projects.find((project) => project.slug === 'gonzaga-formulario-registro');
+    const website = projects.find((project) => project.slug === 'gonzaga-wordpress-optimizacion');
+    const donations = projects.find((project) => project.slug === 'gonzaga-sistema-donaciones');
+
+    expect(form?.demo_url).toBe('https://formularios.colegiogonzaga.org.ve/');
+    expect(website?.demo_url).toBe('https://colegiogonzaga.org.ve/');
+    expect(donations?.demo_url).toBe('https://donaciones.colegiogonzaga.org.ve/');
+    expect((website?.links ?? []).map((link) => link.url)).toEqual(expect.arrayContaining([
+      'https://correo.colegiogonzaga.org.ve/',
+      'https://pagos.colegiogonzaga.org.ve/',
+      'https://radio.colegiogonzaga.org.ve/',
+      'https://play.google.com/store/apps/details?id=com.gzradio.gonzaga&hl=es_VE',
+    ]));
+  });
+
+  it('prioriza Subladmin, Tienda Sublimax y Donaciones Gonzaga en portada', () => {
+    const featured = [...projects]
+      .filter((project) => project.is_featured)
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .slice(0, 3)
+      .map((project) => project.slug);
+
+    expect(featured).toEqual([
+      'subladmin-sistema-administrativo',
+      'sublimax-catalogo-publico',
+      'gonzaga-sistema-donaciones',
+    ]);
+    expect(projects.find((project) => project.slug === 'axsence-perfumeria-premium')?.is_featured).toBe(false);
+  });
 });
 
 describe('services.data.json', () => {

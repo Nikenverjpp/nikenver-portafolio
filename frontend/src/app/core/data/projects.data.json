@@ -302,7 +302,7 @@
         "preview_image_url": "/img/previews/axsence-tiktok.webp"
       }
     ],
-    "is_featured": true,
+    "is_featured": false,
     "sort_order": 3,
     "year": 2026,
     "categories": [
@@ -878,13 +878,13 @@
     ],
     "status": "migrating",
     "preview_image_url": "/img/previews/gonzaga-formulario.webp",
-    "demo_url": "https://form.colegiogonzaga.org.ve/",
+    "demo_url": "https://formularios.colegiogonzaga.org.ve/",
     "sort_order": 9,
     "company": "Colegio Gonzaga",
     "thumbnail_url": "/img/logos/gonzaga.webp",
     "is_featured": false,
     "year": 2026,
-    "updated_at": "2026-11-04",
+    "updated_at": "2026-12-09",
     "seo_description": {
       "es": "Registro público de exalumnos y voluntarios del Colegio Gonzaga, con una reescritura en Next.js y Laravel validada con pruebas de paridad.",
       "en": "Public alumni and volunteer registration for Colegio Gonzaga, with a rewrite in Next.js and Laravel validated through parity tests."
@@ -934,12 +934,42 @@
     ],
     "status": "production",
     "demo_url": "https://colegiogonzaga.org.ve/",
+    "links": [
+      {
+        "label": {
+          "es": "Correo institucional",
+          "en": "Institutional email"
+        },
+        "url": "https://correo.colegiogonzaga.org.ve/"
+      },
+      {
+        "label": {
+          "es": "Pagos institucionales",
+          "en": "Institutional payments"
+        },
+        "url": "https://pagos.colegiogonzaga.org.ve/"
+      },
+      {
+        "label": {
+          "es": "Radio en línea",
+          "en": "Online radio"
+        },
+        "url": "https://radio.colegiogonzaga.org.ve/"
+      },
+      {
+        "label": {
+          "es": "App de radio en Google Play",
+          "en": "Radio app on Google Play"
+        },
+        "url": "https://play.google.com/store/apps/details?id=com.gzradio.gonzaga&hl=es_VE"
+      }
+    ],
     "sort_order": 10,
     "company": "Colegio Gonzaga",
     "thumbnail_url": "/img/logos/gonzaga.webp",
     "is_featured": false,
     "year": 2026,
-    "updated_at": "2026-11-04",
+    "updated_at": "2026-12-09",
     "seo_description": {
       "es": "Saneamiento del WordPress del Colegio Gonzaga: la respuesta bajó de 2,70 s a 0,50 s, y SEO y accesibilidad llegaron a 100 en Lighthouse de laboratorio.",
       "en": "Clean-up of Colegio Gonzaga's WordPress site: server response fell from 2.70 s to 0.50 s, and SEO and accessibility reached 100 in lab Lighthouse."

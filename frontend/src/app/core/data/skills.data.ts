@@ -80,7 +80,18 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     titleKey: 'about.skillOther',
-    items: ['WordPress', 'Elementor', 'WooCommerce', 'Prompt Engineering', 'Claude Code'],
+    items: [
+      'WordPress',
+      'Elementor',
+      'WooCommerce',
+      'Prompt Engineering',
+      'Claude Code',
+      'Codex',
+      'Kimi',
+      'Antigravity',
+      'GitHub Copilot',
+      'Cursor',
+    ],
   },
   {
     titleKey: 'about.skillFragrance',
