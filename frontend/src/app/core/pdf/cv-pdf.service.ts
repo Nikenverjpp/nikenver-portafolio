@@ -9,6 +9,8 @@ import { SKILL_GROUPS, COURSE_GROUPS, skillName } from '@core/data/skills.data';
 import { Locale } from '@core/i18n/locale.service';
 import { UI_STRINGS } from '@core/i18n/translations';
 
+const PUBLIC_PORTFOLIO_URL = 'https://nikenver-portafolio.vercel.app/';
+
 function t(key: string, locale: Locale): string {
   const entry = UI_STRINGS[key];
   return entry ? (entry[locale] ?? entry.es) : key;
@@ -137,7 +139,7 @@ export class CvPdfService {
     ];
     const professionalLinksLine = [
       { text: locale === 'es' ? 'Portafolio: ' : 'Portfolio: ', bold: true },
-      { text: environment.siteUrl, link: environment.siteUrl, color: colors.accent, decoration: 'underline' },
+      { text: PUBLIC_PORTFOLIO_URL, link: PUBLIC_PORTFOLIO_URL, color: colors.accent, decoration: 'underline' },
       { text: '  ·  ' },
       { text: 'LinkedIn: ', bold: true },
       { text: contact.linkedin, link: contact.linkedin, color: colors.accent, decoration: 'underline' },

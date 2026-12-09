@@ -4,6 +4,8 @@ import projectsData from '@core/data/projects.data.json';
 import { Project } from '@core/models/project.model';
 import { CvPdfService } from './cv-pdf.service';
 
+const PUBLIC_PORTFOLIO_URL = 'https://nikenver-portafolio.vercel.app/';
+
 function textOf(node: unknown): string {
   if (typeof node === 'string') {
     return node;
@@ -114,12 +116,12 @@ describe('CvPdfService', () => {
     const doc = buildDoc();
     const content = doc.content;
 
-    expect(textOf(content)).toContain(`Portafolio: ${environment.siteUrl}`);
+    expect(textOf(content)).toContain(`Portafolio: ${PUBLIC_PORTFOLIO_URL}`);
     expect(textOf(content)).toContain(`LinkedIn: ${environment.contact.linkedin}`);
     expect(content).toSatisfy((value: unknown) => {
       const serialized = JSON.stringify(value);
-      return serialized.includes(`"text":"${environment.siteUrl}"`) &&
-        serialized.includes(`"link":"${environment.siteUrl}"`);
+      return serialized.includes(`"text":"${PUBLIC_PORTFOLIO_URL}"`) &&
+        serialized.includes(`"link":"${PUBLIC_PORTFOLIO_URL}"`);
     });
   });
 
